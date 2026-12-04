@@ -78,7 +78,7 @@ This ensures that software using the CAC Ontology can link directly to entity do
 
 ### Prerequisites
 
-- Python 3.9+ (recommended: 3.11)
+- Python 3.12 (matches the documentation workflow)
 - Git
 
 ### Setup
@@ -136,14 +136,14 @@ To configure the custom domain:
 
 | Package | Purpose | Version Constraint |
 |---------|---------|-------------------|
-| **ontospy** | Ontology documentation generator | >=2.1.1 |
+| **ontospy** | Ontology documentation generator | >=2.7 |
 | **ontodocs** | Documentation templates | >=1.2.2 |
-| **Django** | Template engine (for ontodocs) | >=3.2, <7.0 |
-| **rdflib** | RDF processing library | >=7.0.0 |
-| **robotframework** | Ontology processing | >=7.0.0 |
-| **requests** | HTTP utilities | >=2.33.1 |
+| **Django** | Template engine (for ontodocs) | >=6.1.3, <7.0 |
+| **rdflib** | RDF processing library | >=7.6.0 |
+| **robotframework** | Ontology processing | >=7.5.1 |
+| **requests** | HTTP utilities | >=2.34.2 |
 
-> **Note**: Django is constrained to <7.0 for compatibility with ontodocs template tags.
+> **Note**: Django is constrained to >=6.1.3,<7.0. The 6.1 floor requires Python 3.12, which is the documentation workflow runtime. The upper bound stays below 7.0 for compatibility with ontodocs template tags.
 
 See `requirements.txt` for the complete dependency list.
 
