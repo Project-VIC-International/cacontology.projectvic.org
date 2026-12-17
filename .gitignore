@@ -8,7 +8,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
-build/
+/build/
 develop-eggs/
 dist/
 downloads/
@@ -48,10 +48,8 @@ temp/
 *.log
 
 # Ontology files (fetched from main repo)
-ontology_repo/
+ontology-repo/
+previous-release/
+.cac-build-*/
 *.ttl
 !examples/*.ttl
-
-# Ontospy cache
-.ontospy_cache/
-

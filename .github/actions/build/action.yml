@@ -1,0 +1,56 @@
+name: Build CAC reference
+description: Check the locked releases and generate a complete local Pages tree
+outputs:
+  digest:
+    description: SHA-256 of all published files except interpreter-specific provenance
+    value: ${{ steps.verify.outputs.digest }}
+runs:
+  using: composite
+  steps:
+    - name: Use the supported Node.js LTS for browser script tests
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '26.15.1'
+        package-manager-cache: false
+    - name: Exercise redirects, navigation and search
+      shell: bash
+      run: node --test tests/test_site.js
+    - name: Install verified wheels and run offline regression tests
+      shell: bash
+      run: |
+        python -VV
+        python scripts/audit_dependencies.py
+        python -m pip install --only-binary=:all: --require-hashes -r bootstrap.txt
+        python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
+        python -m pip check
+        python -m unittest discover -s tests -v
+    - name: Check out only CAC v3.2.0 ontology sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: Project-VIC-International/CAC-Ontology
+        ref: 9040e533a270878464416b319623297dccfc846d
+        sparse-checkout: /ontology/
+        sparse-checkout-cone-mode: false
+        path: ontology-repo
+        persist-credentials: false
+    - name: Check out v3.1.0 modules for existing version IRIs
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: Project-VIC-International/CAC-Ontology
+        ref: 93de063951b758dd68a27611638c177fcf910eab
+        sparse-checkout: /ontology/
+        sparse-checkout-cone-mode: false
+        path: previous-release
+        persist-credentials: false
+    - name: Verify all outputs before publication
+      id: verify
+      shell: bash
+      run: |
+        python scripts/generate_docs.py --source ontology-repo --previous previous-release
+        jq -e --arg sha "$GITHUB_SHA" '.generator_commit == $sha and .generator_dirty == false and
+          .previous_version_commit != null and .validation.prior_urls_verified >= 6451' docs/build-manifest.json
+        jq '{generator_commit,version:.ontology.version,ontology_commit:.ontology.commit,python,dependencies,validation,sha256}' docs/build-manifest.json
+        cd docs
+        digest=$(find . -type f ! -name build-manifest.json -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d ' ' -f 1)
+        test "$digest" = "$(jq -r .tree_sha256 build-manifest.json)"
+        echo "digest=$digest" | tee -a "$GITHUB_OUTPUT"
