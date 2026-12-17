@@ -65,6 +65,9 @@ def _read_release(repo: Path, version: str, expected_commit: str | None = None):
         raise ValueError(f"Ontology checkout is {commit}, expected {expected_commit}")
 
     merged, files, versions = Graph(), [], set()
+    # Keep statement provenance outside the RDF graph. A shape can be declared
+    # in a different file from the term whose namespace it shares.
+    merged.source_paths = {}
     for name, content in _modules(repo, commit):
         module = Graph(bind_namespaces="none")
         try:
@@ -89,6 +92,9 @@ def _read_release(repo: Path, version: str, expected_commit: str | None = None):
             "path": name, "sha256": hashlib.sha256(content).hexdigest(),
             "iri": str(iri), "version": version, "version_iri": str(version_iri),
         })
+        for subject in set(module.subjects()):
+            if isinstance(subject, URIRef):
+                merged.source_paths.setdefault(str(subject), []).append(name)
         for prefix, ns in module.namespaces():
             merged.bind(prefix, ns, override=False)
         merged += module

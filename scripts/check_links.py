@@ -9,6 +9,8 @@ import posixpath
 import re
 from urllib.parse import unquote, urlsplit
 
+from scripts.verify_output import verify_output
+
 
 HOST = "cacontology.projectvic.org"
 ORIGIN = "https://" + HOST
@@ -32,6 +34,9 @@ class _Page(HTMLParser):
         self.entities = []
         self.maps = []
         self.in_script = False
+        self.in_heading = False
+        self.heading = []
+        self.scripts = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -53,14 +58,22 @@ class _Page(HTMLParser):
                     self.links.add(url[1].strip("\"' "))
         if tag == "script":
             self.in_script = True
+            if attrs.get("src"):
+                self.scripts.add(attrs["src"])
+        if tag == "h1":
+            self.in_heading = True
 
     def handle_endtag(self, tag):
         if tag == "script":
             self.in_script = False
+        if tag == "h1":
+            self.in_heading = False
 
     def handle_data(self, data):
         if self.in_script:
             self.maps.extend(ENTITY_MAP.findall(data))
+        if self.in_heading:
+            self.heading.append(data)
 
 
 def _read_catalog(path, expected, errors):
@@ -101,7 +114,7 @@ def validate_site(output_dir: Path, entities: list[dict], required_paths: list[s
         try:
             url = urlsplit(link.strip())
             if url.scheme and url.scheme not in ("https", "http"):
-                if url.scheme in ("mailto", "tel", "data", "urn"):
+                if url.scheme in ("mailto", "tel", "urn"):
                     return None
                 return "", ""
             if url.netloc and url.hostname != HOST:
@@ -148,6 +161,21 @@ def validate_site(output_dir: Path, entities: list[dict], required_paths: list[s
     _read_catalog(output_dir / "entities.jsonl", catalog, bad_entities)
     missing.extend(sorted((required | documents.keys() | expected_maps.keys()) - files))
 
+    # A fresh build has a preliminary manifest. When checking an already built
+    # directory, verify its published digest as well as the semantic checks.
+    full_site = "build-manifest.json" in required or "sitemap.xml" in files
+    output_errors = []
+    if full_site:
+        try:
+            manifest = json.loads((output_dir / "build-manifest.json").read_text(encoding="utf-8"),
+                                  object_pairs_hook=_unique_object)
+            if not isinstance(manifest, dict) or not manifest.get("ontology"):
+                raise ValueError("missing release metadata")
+            if "tree_sha256" in manifest or "sha256" in manifest:
+                verify_output(output_dir, manifest, manifest.get("previous_ontology"))
+        except (OSError, ValueError) as exc:
+            output_errors.append(f"build-manifest.json: {exc}")
+
     anchors, fragments = {}, set()
     for name in sorted(files):
         if not name.endswith(".html"):
@@ -156,15 +184,22 @@ def validate_site(output_dir: Path, entities: list[dict], required_paths: list[s
         directory = posixpath.dirname(name)
         page = _Page()
         try:
-            page.feed((output_dir / source).read_text(encoding="utf-8"))
+            html = (output_dir / source).read_text(encoding="utf-8")
+            page.feed(html)
             page.close()
         except (OSError, ValueError) as exc:
             missing.append(f"{source}: {exc}")
             continue
         if name in documents and page.entities != [documents[name]]:
             bad_entities.append(f"{source}: expected entity-iri {documents[name]}")
+        if full_site and name in documents:
+            iri = documents[name]
+            if "".join(page.heading) != catalog[iri]["label"] or f"<code>{iri}</code>" not in html:
+                bad_entities.append(f"{source}: missing or incorrect heading or visible IRI for {iri}")
         anchors[name] = page.anchors
         if name in expected_maps or page.maps:
+            if full_site and not any(resolve(directory, src) == ("assets/site.js", "") for src in page.scripts):
+                bad_maps.append(f"{source}: missing namespace navigation script")
             try:
                 if len(page.maps) != 1:
                     raise ValueError("expected exactly one entityMap")
@@ -195,4 +230,4 @@ def validate_site(output_dir: Path, entities: list[dict], required_paths: list[s
         if fragment not in anchors.get(target, set()):
             broken.append(f"{Path(name)} -> {link}")
     return {"broken_links": broken, "missing_documents": missing,
-            "bad_mappings": bad_maps, "bad_entities": bad_entities}
+            "bad_mappings": bad_maps, "bad_entities": bad_entities, "bad_output": output_errors}

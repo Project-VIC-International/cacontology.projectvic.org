@@ -99,10 +99,14 @@ class CheckLinksTests(unittest.TestCase):
     def test_broken_internal_links(self):
         for link in ("../../index.html", "/hotlines#missing", ORIGIN + "#Unknown", "///missing",
                      "https://cacontology.projectvic.org/wrong.css", "/Site.css", "/%ff",
-                     "javascript:void(0)", "/root.html/", "#missing"):
+                     "javascript:void(0)", "data:text/html,unexpected", "/root.html/", "#missing"):
             with self.subTest(link=link):
                 self.write(self.nested, self.nested_map + f'<a href="{link}">link</a>')
                 self.assertEqual(self.validate()["broken_links"], [f"{Path(self.nested)} -> {link}"])
+
+    def test_no_inline_data_asset(self):
+        self.write("extra.html", '<img src="DATA:image/gif;base64,AA==">')
+        self.assertEqual(["extra.html -> DATA:image/gif;base64,AA=="], self.validate()["broken_links"])
 
     def test_missing_asset_and_empty_required_file(self):
         (self.site / "site.js").unlink()

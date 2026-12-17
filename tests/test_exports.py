@@ -2,6 +2,7 @@
 
 import gzip
 import hashlib
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -20,9 +21,11 @@ def release(version, blobs):
         files.append({
             "path": f"ontology/{name}.ttl",
             "sha256": hashlib.sha256(content).hexdigest(),
+            "iri": iri,
+            "version": version,
             "version_iri": f"{iri}/{version}",
         })
-    return {"commit": "fixture", "files": files}
+    return {"commit": "fixture", "version": version, "files": files}
 
 
 class Downloads(unittest.TestCase):
@@ -42,10 +45,19 @@ class Downloads(unittest.TestCase):
         self.modules = modules.start()
         self.addCleanup(modules.stop)
         self.modules.return_value = [(f"ontology/{name}.ttl", data) for name, data in self.blobs]
+        self.prior = b'<urn:old> <urn:version> "3.1.0" .'
+        self.old = release("3.1.0", [("root", self.prior)])
+        self.old["commit"] = exports.PREVIOUS_COMMIT
+        self.lock = self.output / "previous.lock.json"
+        self.lock.write_text(json.dumps(self.old), encoding="utf-8")
+        lock = patch.object(exports, "PREVIOUS_LOCK", self.lock)
+        lock.start()
+        self.addCleanup(lock.stop)
 
-    def build(self, name="stage", previous=None):
+    def build(self, name="stage", previous=None, previous_source=None):
         directory = self.output / name
-        files = exports.publish_downloads(self.graph, Path("current"), self.source, directory, previous)
+        files = exports.publish_downloads(self.graph, Path("current"), self.source, directory,
+                                          previous, previous_source)
         return {path: (directory / path).read_bytes() for path in files}
 
     def test_merged_round_trip_and_release_routes(self):
@@ -54,20 +66,39 @@ class Downloads(unittest.TestCase):
         self.assertEqual(built["3.2.0/index.ttl"], self.blobs[0][1])
         self.assertEqual(built["hotlines/3.2.0/index.ttl"], self.blobs[1][1])
         self.assertIn(b'href="index.ttl"', built["hotlines/3.2.0/index.html"])
-        self.assertIn(b'0;url=index.ttl', built["3.2.0/index.html"])
+        self.assertIn(b'Current release', built["3.2.0/index.html"])
+        self.assertIn(b'href="../../hotlines/"', built["hotlines/3.2.0/index.html"])
+        self.assertIn(b'href="../../index.html"', built["hotlines/3.2.0/index.html"])
+        self.assertNotIn(b'http-equiv="refresh"', built["3.2.0/index.html"])
         ttl = built["cacontology.ttl"]
         self.assertEqual(gzip.decompress(built["cacontology.ttl.gz"]), ttl)
         self.assertTrue(isomorphic(self.graph, Graph().parse(data=ttl, format="turtle")))
 
     def test_previous_documents_do_not_enter_current_graph(self):
-        prior = b'<urn:old> <urn:version> "3.1.0" .'
-        old = release("3.1.0", [("root", prior)])
-        self.modules.side_effect = [self.modules.return_value, [("ontology/root.ttl", prior)]]
-        with patch.object(exports, "_read_release", return_value=(Graph(), old)) as check:
+        self.modules.side_effect = [self.modules.return_value, [("ontology/root.ttl", self.prior)]]
+        with patch.object(exports, "load_ontology", return_value=(Graph(), self.old)) as check:
             files = self.build(previous=Path("prior"))
-        check.assert_called_once_with(Path("prior"), "3.1.0", exports.PREVIOUS_COMMIT)
-        self.assertEqual(files["3.1.0/index.ttl"], prior)
-        self.assertNotIn(prior, files["cacontology.ttl"])
+        check.assert_called_once_with(Path("prior"), self.lock)
+        self.assertEqual(files["3.1.0/index.ttl"], self.prior)
+        self.assertNotIn(self.prior, files["cacontology.ttl"])
+        self.assertIn(b'Historical release', files["3.1.0/index.html"])
+        self.assertIn(b'href="../3.2.0/"', files["3.1.0/index.html"])
+        self.assertIn(b'href="../3.1.0/"', files["3.2.0/index.html"])
+        self.assertNotIn(b'hotlines/3.1.0/', files["hotlines/3.2.0/index.html"])
+
+    def test_preverified_old_release_still_checks_bytes(self):
+        self.modules.side_effect = [self.modules.return_value, [("ontology/root.ttl", self.blobs[0][1])]]
+        with patch.object(exports, "load_ontology") as load, self.assertRaisesRegex(ValueError, "Changed"):
+            self.build(previous=Path("prior"), previous_source=self.old)
+        load.assert_not_called()
+
+    def test_rejects_history_without_checkout_or_with_drift(self):
+        with self.assertRaisesRegex(ValueError, "source checkout"):
+            self.build(previous_source=self.old)
+        self.old["files"][0]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "pinned v3.1.0"):
+            self.build(previous=Path("prior"), previous_source=self.old)
+        self.assertFalse((self.output / "stage").exists())
 
     def test_rejects_changed_source(self):
         self.source["files"][0]["sha256"] = "0" * 64

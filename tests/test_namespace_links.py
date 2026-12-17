@@ -107,6 +107,9 @@ class NamespaceLinkTests(unittest.TestCase):
     def test_generated_links_validate(self):
         # Shared navigation, metadata and assets are supplied by the full build.
         for name in ("assets/site.js", "assets/site.css", "ontologies.html", "entities-az.html",
+                     "agents.html", "openapi.json", "whats-new.html", "entities-tree-concepts.html",
+                     "api/v1/topics/synthesis.json", "api/v1/topics/synthesis.shapes.json",
+                     "api/v1/topics/synthesis.shapes.nested.json",
                      "entities-tree-classes.html", "entities-tree-properties.html", "entities-tree-shapes.html",
                      "statistics.html", "cacontology.ttl", "entities.jsonl", "build-manifest.json"):
             path = self.output / name
@@ -116,6 +119,16 @@ class NamespaceLinkTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             result = generator.validate_iri_resolution(self.graph, self.output)
         self.assertEqual(result["broken_links"], [])
+
+    def test_nested_former_rule_has_fragment_and_visible_link(self):
+        module = "synthesis/shapes/nested"
+        former = {self.base_url(module).rstrip("/") + "#FormerRule": "shape-former.html"}
+        generator.namespaces(self.output, generator.inventory(self.graph), self.registry,
+                             "3.2.0", retired=former)
+        links, mapping = self.page(module)
+        self.assertIn(mapping["FormerRule"], links)
+        self.assertEqual(urljoin(self.base_url(module), mapping["FormerRule"]),
+                         generator.SITE_BASE_NS + "shape-former.html")
 
     def validate_link(self, link):
         page = self.output / "synthesis" / "shapes" / "index.html"

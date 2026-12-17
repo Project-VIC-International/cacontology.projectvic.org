@@ -7,6 +7,14 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Use the supported Node.js LTS for browser script tests
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '26.15.1'
+        package-manager-cache: false
+    - name: Exercise redirects, navigation and search
+      shell: bash
+      run: node --test tests/test_site.js
     - name: Install verified wheels and run offline regression tests
       shell: bash
       run: |
@@ -39,7 +47,10 @@ runs:
       shell: bash
       run: |
         python scripts/generate_docs.py --source ontology-repo --previous previous-release
+        jq -e --arg sha "$GITHUB_SHA" '.generator_commit == $sha and .generator_dirty == false and
+          .previous_version_commit != null and .validation.prior_urls_verified >= 6451' docs/build-manifest.json
         jq '{generator_commit,version:.ontology.version,ontology_commit:.ontology.commit,python,dependencies,validation,sha256}' docs/build-manifest.json
         cd docs
         digest=$(find . -type f ! -name build-manifest.json -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d ' ' -f 1)
+        test "$digest" = "$(jq -r .tree_sha256 build-manifest.json)"
         echo "digest=$digest" | tee -a "$GITHUB_OUTPUT"

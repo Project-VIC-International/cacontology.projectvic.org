@@ -23,13 +23,16 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.13.18'
           check-latest: true
       - &build
         name: Verify dependencies, fixtures, locked modules and complete site
         id: build
         uses: ./.github/actions/build
   python314:
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
@@ -39,9 +42,16 @@ jobs:
       - &python314
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.14'
+          python-version: '3.14.11'
           check-latest: true
       - *build
+      - name: Rehearse Pages snapshot and agent lookups without publishing
+        if: github.repository == 'Project-VIC-International/cacontology.projectvic.org' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ steps.build.outputs.digest }}
+          ACTUAL: ${{ steps.build.outputs.digest }}
+        run: bash scripts/pages.sh rehearse
   compare:
     needs: [python313, python314]
     runs-on: ubuntu-24.04
@@ -77,36 +87,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EXPECTED: ${{ needs.python314.outputs.digest }}
           ACTUAL: ${{ steps.build.outputs.digest }}
-        run: |
-          set -euo pipefail
-          test -n "$EXPECTED" && test "$EXPECTED" = "$ACTUAL"
-          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          previous=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/gh-pages" --jq .object.sha)
-          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '[.build_type,.source.branch,.source.path,.cname] | join(" ")' |
-            grep -Fx "legacy gh-pages / cacontology.projectvic.org"
-          cd docs
-          git init -b gh-pages
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add --all
-          git commit -q -m "Deploy documentation from $GITHUB_SHA"
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          git -c credential.helper='!gh auth git-credential' push --force-with-lease="refs/heads/gh-pages:$previous" origin HEAD:refs/heads/gh-pages
-          # Most branch publishes trigger Pages automatically. Request a build only when needed.
-          sleep 15
-          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq .commit)" != "$(git rev-parse HEAD)" ]]; then
-            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
-          fi
-          for attempt in {1..45}; do
-            if curl -fsS "https://cacontology.projectvic.org/build-manifest.json?rev=$GITHUB_SHA" |
-                jq -e --arg sha "$GITHUB_SHA" '.generator_commit == $sha' >/dev/null; then
-              for page in prop-cacontology-hotlinesnextstep.html prop-cacontology-hotlinespreviousstep.html missing-child/index.html; do
-                curl -fsS "https://cacontology.projectvic.org/$page?rev=$GITHUB_SHA" -o "$RUNNER_TEMP/check-page"
-                cmp "$page" "$RUNNER_TEMP/check-page"
-              done
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "The expected manifest was not served. Check the Pages deployment." >&2
-          exit 1
+        run: bash scripts/pages.sh publish

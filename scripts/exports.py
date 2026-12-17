@@ -4,16 +4,19 @@ from collections import Counter
 import gzip
 import hashlib
 from html import escape
+import json
 from pathlib import Path
 import re
 
 from rdflib import BNode, Graph
 from rdflib.compare import to_isomorphic
 
-from scripts.inputs import ORIGIN, _modules, _read_release
+from scripts.inputs import ORIGIN, _modules, load_ontology
+from scripts.render import page
 
 
 PREVIOUS_COMMIT = "93de063951b758dd68a27611638c177fcf910eab"
+PREVIOUS_LOCK = Path(__file__).resolve().parents[1] / "previous.lock.json"
 
 
 def _signature(graph: Graph):
@@ -47,7 +50,35 @@ def _signature(graph: Graph):
     return ground, components
 
 
-def _documents(repo: Path, source: dict, output: Path, required: list[str]) -> dict[str, bytes]:
+def _landing(route: str, current: str, counterparts: dict[str, str]) -> str:
+    """Offer both editions of this specific module without redirecting people to code."""
+    path, _, version = route.rpartition("/")
+    root = "../" * len(route.split("/"))
+    topic = path.replace("-", " ").replace("/", " · ").title() if path else "CAC Ontology core"
+    status = "Current release" if version == current else "Historical release"
+    heading = f"{topic} · v{version}"
+    reference = path + "/" if path else "index.html"
+    body = (
+        f'<p class="eyebrow">{status}</p><h1>{escape(heading)}</h1>'
+        f'<p class="lead">This page preserves the original data file for this topic in version '
+        f'{escape(version)}. The reference site describes version {escape(current)}.</p>'
+        f'<p><a class="button" href="{root}{escape(reference)}">Read the current reference</a></p>'
+        '<p><a href="index.ttl">Data file for software tools (Turtle)</a></p>'
+    )
+    if path in counterparts:
+        other = counterparts[path]
+        body += (f'<p><a href="{root}{escape(other)}/">View this topic in version '
+                 f'{escape(other.split("/")[-1])}</a></p>')
+    return page(f"{status} · {heading}", body, current, root=root)
+
+
+def _routes(release):
+    return {item["iri"].removeprefix(ORIGIN).strip("/"): item["version_iri"].removeprefix(ORIGIN + "/")
+            for item in release["files"]}
+
+
+def _documents(repo: Path, source: dict, output: Path, required: list[str], current: str,
+               counterparts: dict[str, str]) -> dict[str, bytes]:
     """Preserve the original bytes at every declared version IRI."""
     inventory = {entry["path"]: entry for entry in source["files"]}
     if not inventory or len(inventory) != len(source["files"]):
@@ -60,29 +91,35 @@ def _documents(repo: Path, source: dict, output: Path, required: list[str]) -> d
         if hashlib.sha256(content).hexdigest() != item["sha256"]:
             raise ValueError(f"Changed release file: {name}")
         iri = item["version_iri"]
-        if not re.fullmatch(re.escape(ORIGIN) + r"(?:/[A-Za-z0-9_-]+)*/\d+\.\d+\.\d+", iri):
+        if (not re.fullmatch(re.escape(ORIGIN) + r"(?:/[A-Za-z0-9_-]+)*/\d+\.\d+\.\d+", iri)
+                or iri != f"{item['iri']}/{source['version']}"):
             raise ValueError(f"Invalid release path: {iri}")
         route = iri.removeprefix(ORIGIN + "/")
         folder = output / route
         folder.mkdir(parents=True, exist_ok=False)
         (folder / "index.ttl").write_bytes(content)
-        page = (
-            '<!doctype html><html lang="en"><meta charset="utf-8">'
-            '<meta http-equiv="refresh" content="0;url=index.ttl">'
-            f'<title>CAC Ontology {escape(route)}</title>'
-            f'<p><a href="index.ttl">Open {escape(iri)} as Turtle</a></p></html>\n'
-        )
-        (folder / "index.html").write_text(page, encoding="utf-8", newline="\n")
+        (folder / "index.html").write_text(_landing(route, current, counterparts),
+                                           encoding="utf-8", newline="\n")
         required.extend([f"{route}/index.html", f"{route}/index.ttl"])
     return files
 
 
 def publish_downloads(graph: Graph, repo_path: Path, source: dict, output: Path,
-                      previous_repo: Path | None = None) -> list[str]:
+                      previous_repo: Path | None = None, previous_source: dict | None = None) -> list[str]:
     """Write into the private build directory. Only the current release enters the dump."""
+    if previous_repo is None and previous_source is not None:
+        raise ValueError("Historical inventory requires its source checkout")
+    if previous_repo is not None:
+        if previous_source is None:
+            _, previous_source = load_ontology(previous_repo, PREVIOUS_LOCK)
+        if (previous_source["commit"] != PREVIOUS_COMMIT or previous_source["version"] != "3.1.0"
+                or previous_source != json.loads(PREVIOUS_LOCK.read_text(encoding="utf-8"))):
+            raise ValueError("Historical input differs from the pinned v3.1.0 inventory")
+    counterparts = _routes(previous_source) if previous_source else {}
+    current = source["version"]
     required = []
     chunks = []
-    for name, content in _documents(repo_path, source, output, required).items():
+    for name, content in _documents(repo_path, source, output, required, current, counterparts).items():
         # A Turtle directive applies from its position to the next redefinition.
         # Reset base per module and retain each source's own prefix declarations.
         chunks.append(f"@base <{ORIGIN}/{name}> .\n".encode() + content.removeprefix(b"\xef\xbb\xbf"))
@@ -95,6 +132,5 @@ def publish_downloads(graph: Graph, repo_path: Path, source: dict, output: Path,
     required.extend(["cacontology.ttl", "cacontology.ttl.gz"])
 
     if previous_repo is not None:
-        _, previous = _read_release(previous_repo, "3.1.0", PREVIOUS_COMMIT)
-        _documents(previous_repo, previous, output, required)
+        _documents(previous_repo, previous_source, output, required, current, _routes(source))
     return required
