@@ -1,0 +1,254 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix cacontology-specialized: <https://cacontology.projectvic.org/specialized-units#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Ontology Declaration
+<https://cacontology.projectvic.org/specialized-units/shapes> rdf:type owl:Ontology ;
+    rdfs:label "CAC Specialized Units SHACL Shapes"@en ;
+    rdfs:comment "SHACL validation shapes for the CAC Specialized Units Ontology, providing validation for K9 detection programs, officer wellness support, and specialized investigative capabilities."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/specialized-units/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
+    dcterms:creator "CAC Ontology Team" ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/specialized-units/3.2.0> ,
+                <http://purl.org/nemo/gufo#/1.0.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
+
+# =============================================================================
+# K9 DETECTION PROGRAM SHAPES
+# =============================================================================
+
+cacontology-specialized:K9DetectionProgramShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-specialized:K9DetectionProgram ;
+    rdfs:label "K9 Detection Program Shape"@en ;
+    rdfs:comment "Validation shape for K9 detection program instances."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 5 ;
+        sh:maxLength 100 ;
+        sh:message "K9 detection program must have a label (5-100 characters)."@en
+    ] ;
+    sh:property [
+        sh:path rdfs:comment ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minLength 10 ;
+        sh:maxLength 500 ;
+        sh:message "K9 detection program comment should be 10-500 characters when provided."@en
+    ] .
+
+cacontology-specialized:DetectionDogShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-specialized:DetectionDog ;
+    rdfs:label "Detection Dog Shape"@en ;
+    rdfs:comment "Validation shape for detection dog instances."@en ;
+    sh:property [
+        sh:path uco-core:name ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 2 ;
+        sh:maxLength 50 ;
+        sh:message "Detection dog must have a name (2-50 characters)."@en
+    ] .
+
+cacontology-specialized:K9SearchOperationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-specialized:K9SearchOperation ;
+    rdfs:label "K9 Search Operation Shape"@en ;
+    rdfs:comment "Validation shape for K9 search operation instances."@en ;
+    sh:property [
+        sh:path uco-core:startTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "K9 search operation must specify start time."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:endTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "K9 search operation may specify end time."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-specialized:searchWarrantsExecuted ;
+        sh:datatype xsd:integer ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 100 ;
+        sh:message "Search warrants executed must be between 0 and 100."@en
+    ] .
+
+# =============================================================================
+# OFFICER WELLNESS PROGRAM SHAPES
+# =============================================================================
+
+cacontology-specialized:OfficerWellnessProgramShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-specialized:OfficerWellnessProgram ;
+    rdfs:label "Officer Wellness Program Shape"@en ;
+    rdfs:comment "Validation shape for officer wellness program instances."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 5 ;
+        sh:maxLength 100 ;
+        sh:message "Officer wellness program must have a label (5-100 characters)."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:description ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minLength 10 ;
+        sh:maxLength 1000 ;
+        sh:message "Program description should be 10-1000 characters when provided."@en
+    ] .
+
+cacontology-specialized:TherapyDogShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-specialized:TherapyDog ;
+    rdfs:label "Therapy Dog Shape"@en ;
+    rdfs:comment "Validation shape for therapy dog instances."@en ;
+    sh:property [
+        sh:path uco-core:name ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 2 ;
+        sh:maxLength 50 ;
+        sh:message "Therapy dog must have a name (2-50 characters)."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-specialized:providesWellnessSupport ;
+        sh:class uco-identity:Person ;
+        sh:minCount 1 ;
+        sh:message "Therapy dog must provide wellness support to at least one person."@en
+    ] .
+
+cacontology-specialized:WellnessCheckShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-specialized:WellnessCheck ;
+    rdfs:label "Wellness Check Shape"@en ;
+    rdfs:comment "Validation shape for wellness check instances."@en ;
+    sh:property [
+        sh:path uco-core:startTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Wellness check must specify when it was conducted."@en
+    ] ;
+    sh:property [
+        sh:path uco-action:performer ;
+        sh:class uco-identity:Person ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Wellness check must specify who performed it."@en
+    ] .
+
+# =============================================================================
+# SPECIALIZED INVESTIGATIVE UNIT SHAPES
+# =============================================================================
+
+cacontology-specialized:SpecializedInvestigativeUnitShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-specialized:SpecializedInvestigativeUnit ;
+    rdfs:label "Specialized Investigative Unit Shape"@en ;
+    rdfs:comment "Validation shape for specialized investigative unit instances."@en ;
+    sh:property [
+        sh:path uco-core:name ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 5 ;
+        sh:maxLength 100 ;
+        sh:message "Specialized unit must have a name (5-100 characters)."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-specialized:operationalCapacity ;
+        sh:datatype xsd:nonNegativeInteger ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 1000 ;
+        sh:message "Operational capacity must be between 1 and 1000 when specified."@en
+    ] .
+
+cacontology-specialized:NamedOperationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-specialized:NamedOperation ;
+    rdfs:label "Named Operation Shape"@en ;
+    rdfs:comment "Validation shape for named operation instances."@en ;
+    sh:property [
+        sh:path uco-core:name ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 5 ;
+        sh:maxLength 100 ;
+        sh:message "Named operation must have a name (5-100 characters)."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:startTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Named operation must specify start time."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:endTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Named operation may specify end time."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-specialized:arrestCount ;
+        sh:datatype xsd:integer ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 10000 ;
+        sh:message "Arrest count must be between 0 and 10000."@en
+    ] .
+
+# =============================================================================
+# CROSS-REFERENCE VALIDATION SHAPES
+# =============================================================================
+
+cacontology-specialized:WellnessProgramCrossReferenceShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-specialized:OfficerWellnessProgram ;
+    rdfs:label "Wellness Program Cross Reference Shape"@en ;
+    rdfs:comment "Validates cross-references for officer wellness programs."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-specialized" ;
+                sh:namespace "https://cacontology.projectvic.org/specialized-units#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Officer wellness program should have associated wellness checks or support activities."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this a cacontology-specialized:OfficerWellnessProgram .
+                FILTER NOT EXISTS {
+                    { ?check a cacontology-specialized:WellnessCheck } UNION
+                    { ?support a cacontology-specialized:MentalHealthSupport } UNION
+                    { ?therapy a cacontology-specialized:TherapyDog }
+                }
+            }
+        """
+    ] .
+
+# =============================================================================
+# DATA QUALITY SHAPES
+# =============================================================================

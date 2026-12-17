@@ -1,0 +1,288 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix cacontology-taskforce: <https://cacontology.projectvic.org/taskforce#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Ontology Declaration
+<https://cacontology.projectvic.org/taskforce/shapes> rdf:type owl:Ontology ;
+    rdfs:label "CAC Task Force SHACL Shapes"@en ;
+    rdfs:comment "SHACL validation shapes for the CAC Task Force Ontology, providing validation for task force structures, specialized units, coordination mechanisms, resource sharing, and joint operations."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/taskforce/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
+    dcterms:creator "CAC Ontology Team" ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/taskforce/3.2.0> ,
+                <http://purl.org/nemo/gufo#/1.0.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
+
+# =============================================================================
+# TASK FORCE SHAPES
+# =============================================================================
+
+cacontology-taskforce:ICACtaskForceShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-taskforce:ICACtaskForce ;
+    rdfs:label "CAC Task Force Shape"@en ;
+    rdfs:comment "Validation shape for CAC task force instances."@en ;
+    sh:property [
+        sh:path cacontology-taskforce:icacRegion ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:in ( "northeast" "southeast" "midwest" "southwest" "west" "northwest" "central" "national" ) ;
+        sh:message "When recorded, use a valid CAC region from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:grantNumber ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minLength 5 ;
+        sh:maxLength 50 ;
+        sh:message "When recorded, use a valid grant number (5-50 characters)."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:complianceStatus ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:in ( "compliant" "non_compliant" "conditional" "under_review" "probationary" "suspended" ) ;
+        sh:message "When recorded, use a valid compliance status from the allowed list."@en
+    ] .
+
+# =============================================================================
+# TASK FORCE MEMBER SHAPES
+# =============================================================================
+
+cacontology-taskforce:TaskForceMemberShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-taskforce:TaskForceMember ;
+    rdfs:label "Task Force Member Shape"@en ;
+    rdfs:comment "Validation shape for task force member instances."@en ;
+    sh:property [
+        sh:path cacontology-taskforce:memberRole ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "commander" "supervisor" "investigator" "analyst" "technical_specialist" "prosecutor" "victim_advocate" "support_staff" ) ;
+        sh:message "Task force member must specify member role from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:membershipType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "full_time" "part_time" "collateral_duty" "temporary" "consultant" "liaison" ) ;
+        sh:message "Task force member must specify membership type from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:trainingCompleted ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Task force member must specify if training is completed."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:membershipStartDate ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Task force member must specify membership start date."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:membershipEndDate ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Task force member may specify membership end date."@en
+    ] .
+
+cacontology-taskforce:TaskForceCommanderShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-taskforce:TaskForceCommander ;
+    rdfs:label "Task Force Commander Shape"@en ;
+    rdfs:comment "Validation shape for task force commander instances."@en ;
+    sh:property [
+        sh:path cacontology-taskforce:commandAuthority ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "operational" "administrative" "full_command" "tactical" "liaison" "advisory" ) ;
+        sh:message "Task force commander must specify command authority from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:yearsExperience ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 40.0 ;
+        sh:message "Task force commander must have between 1 and 40 years experience."@en
+    ] .
+
+# =============================================================================
+# TASK FORCE OPERATION SHAPES
+# =============================================================================
+
+cacontology-taskforce:TaskForceOperationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-taskforce:TaskForceOperation ;
+    rdfs:label "Task Force Operation Shape"@en ;
+    rdfs:comment "Validation shape for task force operation instances."@en ;
+    sh:property [
+        sh:path cacontology-taskforce:operationType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "investigation" "enforcement_action" "training_exercise" "outreach_program" "prevention_initiative" "intelligence_gathering" ) ;
+        sh:message "Task force operation must specify operation type from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:operationScope ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "local" "regional" "statewide" "multi_state" "national" "international" ) ;
+        sh:message "Task force operation must specify operation scope from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:participatingAgencies ;
+        sh:datatype xsd:nonNegativeInteger ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 25 ;
+        sh:message "Task force operation must have between 1 and 25 participating agencies."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:operationDuration ;
+        sh:datatype xsd:integer ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 365.0 ;
+        sh:message "Operation duration must be between 1 and 365 days."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:startTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Task force operation may have a start time."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:endTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Task force operation may have an end time."@en
+    ] .
+
+cacontology-taskforce:JointOperationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-taskforce:JointOperation ;
+    rdfs:label "Joint Operation Shape"@en ;
+    rdfs:comment "Validation shape for joint operation instances."@en ;
+    sh:property [
+        sh:path cacontology-taskforce:leadTaskForce ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 3 ;
+        sh:maxLength 100 ;
+        sh:message "Joint operation must specify lead task force (3-100 characters)."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-taskforce:coordinationLevel ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "minimal" "standard" "enhanced" "full_integration" "unified_command" ) ;
+        sh:message "Joint operation must specify coordination level from the allowed list."@en
+    ] .
+
+# =============================================================================
+# OBJECT PROPERTY SHAPES
+# =============================================================================
+
+cacontology-taskforce:HasMemberShape rdf:type sh:PropertyShape ;
+    sh:path cacontology-taskforce:hasMember ;
+    sh:name "has member" ;
+    sh:description "Links task force to its members" ;
+    sh:class cacontology-taskforce:TaskForceMember ;
+    sh:minCount 1 .
+
+# =============================================================================
+# CROSS-REFERENCE VALIDATION SHAPES
+# =============================================================================
+
+cacontology-taskforce:MembershipValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-taskforce:TaskForceMember ;
+    rdfs:label "Membership Validation Shape"@en ;
+    rdfs:comment "Validates task force membership consistency."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-taskforce" ;
+                sh:namespace "https://cacontology.projectvic.org/taskforce#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Full-time members should have completed training."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this cacontology-taskforce:membershipType "full_time" ;
+                      cacontology-taskforce:trainingCompleted false .
+            }
+        """
+    ] .
+
+cacontology-taskforce:CommanderValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-taskforce:TaskForceCommander ;
+    rdfs:label "Commander Validation Shape"@en ;
+    rdfs:comment "Validates task force commander requirements."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-taskforce" ;
+                sh:namespace "https://cacontology.projectvic.org/taskforce#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Task force commander should have significant experience."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this cacontology-taskforce:yearsExperience ?experience .
+                FILTER (?experience < 5.0)
+            }
+        """
+    ] .
+
+# =============================================================================
+# TEMPORAL VALIDATION SHAPES
+# =============================================================================
+
+cacontology-taskforce:TemporalValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-taskforce:TaskForceMember ;
+    rdfs:label "Temporal Validation Shape"@en ;
+    rdfs:comment "Validates temporal consistency in task force memberships."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-taskforce" ;
+                sh:namespace "https://cacontology.projectvic.org/taskforce#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Membership start date must be before end date when both are specified."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this cacontology-taskforce:membershipStartDate ?start ;
+                      cacontology-taskforce:membershipEndDate ?end .
+                FILTER (?start >= ?end)
+            }
+        """
+    ] .
+
+# =============================================================================
+# DATA QUALITY SHAPES
+# =============================================================================

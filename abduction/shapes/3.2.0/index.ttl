@@ -1,0 +1,130 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix cacontology-stranger: <https://cacontology.projectvic.org/abduction#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Ontology Declaration
+<https://cacontology.projectvic.org/abduction/shapes> rdf:type owl:Ontology ;
+    rdfs:label "CAC Stranger Abduction SHACL Shapes"@en ;
+    rdfs:comment "SHACL validation shapes for the CAC Stranger Abduction Ontology, providing validation for stranger abduction patterns, weapon-based coercion, and opportunistic predation."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/abduction/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
+    dcterms:creator "CAC Ontology Team" ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/abduction/3.2.0> ,
+                <http://purl.org/nemo/gufo#/1.0.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
+
+# =============================================================================
+# STRANGER ABDUCTION SHAPES
+# =============================================================================
+
+cacontology-stranger:StrangerAbductionShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-stranger:StrangerAbduction ;
+    rdfs:label "Stranger Abduction Shape"@en ;
+    rdfs:comment "Validation shape for stranger abduction instances."@en ;
+    sh:property [
+        sh:path cacontology-stranger:abductionType ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ( "opportunistic" "predatory" "planned" "random" "targeted" "crime_of_opportunity" ) ;
+        sh:message "If reported, the abduction type must use a recognized category."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-stranger:abductionLocation ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "Record the location as text."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-stranger:victimAge ;
+        sh:datatype xsd:nonNegativeInteger ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 17 ;
+        sh:message "Victim age must be between 0 and 17 years."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-stranger:abductionTime ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1 ;
+        sh:message "Record at most one abduction timestamp."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-stranger:reportedTime ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1 ;
+        sh:message "Record at most one report timestamp."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-stranger:responseTime ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0.0 ;
+        sh:message "Response time cannot be negative."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-stranger:riskLevel ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ( "critical" "high" "medium" "low" "unknown" ) ;
+        sh:message "If reported, use a recognized risk category."@en
+    ] .
+
+# =============================================================================
+# TEMPORAL VALIDATION SHAPES
+# =============================================================================
+
+cacontology-stranger:TemporalValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-stranger:StrangerAbduction ;
+    rdfs:label "Temporal Validation Shape"@en ;
+    rdfs:comment "Validates temporal consistency in stranger abductions."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-stranger" ;
+                sh:namespace "https://cacontology.projectvic.org/abduction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Abduction time must be before or equal to reported time."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this cacontology-stranger:abductionTime ?abduction ;
+                      cacontology-stranger:reportedTime ?reported .
+                FILTER (?abduction > ?reported)
+            }
+        """
+    ] .
+
+# =============================================================================
+# DATA QUALITY SHAPES
+# =============================================================================
+
+cacontology-stranger:DataQualityShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-stranger:StrangerAbduction ;
+    rdfs:label "Data Quality Shape"@en ;
+    rdfs:comment "Validates data quality for stranger abductions."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minLength 5 ;
+        sh:maxLength 200 ;
+        sh:message "Label should be between 5 and 200 characters when provided."@en
+    ] ;
+    sh:property [
+        sh:path rdfs:comment ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minLength 10 ;
+        sh:maxLength 1000 ;
+        sh:message "Comment should be between 10 and 1000 characters when provided."@en
+    ] .

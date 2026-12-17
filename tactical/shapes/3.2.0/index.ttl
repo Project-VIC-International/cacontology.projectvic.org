@@ -1,0 +1,422 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix cacontology-tactical: <https://cacontology.projectvic.org/tactical#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Ontology Declaration
+<https://cacontology.projectvic.org/tactical/shapes> rdf:type owl:Ontology ;
+    rdfs:label "CAC Tactical Operations SHACL Shapes"@en ;
+    rdfs:comment "SHACL validation shapes for the CAC Tactical Operations Ontology, providing validation for SWAT operations, high-risk arrests, and specialized tactical procedures."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/tactical/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
+    dcterms:creator "CAC Ontology Team" ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/tactical/3.2.0> ,
+                <http://purl.org/nemo/gufo#/1.0.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
+
+# =============================================================================
+# TACTICAL OPERATION SHAPES
+# =============================================================================
+
+cacontology-tactical:TacticalOperationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:TacticalOperation ;
+    rdfs:label "Tactical Operation Shape"@en ;
+    rdfs:comment "Validation shape for tactical operation instances."@en ;
+    sh:property [
+        sh:path cacontology-tactical:operationType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "arrest_operation" "search_warrant" "surveillance_operation" "undercover_operation" "raid" "rescue_operation" "containment" ) ;
+        sh:message "Tactical operation must specify operation type from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:operationScope ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "single_target" "multiple_targets" "area_operation" "coordinated_operation" "multi_jurisdictional" "international" ) ;
+        sh:message "Tactical operation must specify operation scope from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:riskLevel ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "low" "moderate" "high" "extreme" "critical" "unknown" ) ;
+        sh:message "Tactical operation must specify risk level from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:operationStatus ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "planning" "approved" "active" "completed" "aborted" "suspended" "failed" ) ;
+        sh:message "Tactical operation must specify operation status from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:personnelCount ;
+        sh:datatype xsd:nonNegativeInteger ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 200 ;
+        sh:message "Tactical operation must have between 1 and 200 personnel."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:planningDuration ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 8760.0 ;
+        sh:message "Planning duration must be between 1 and 8760 hours (1 year)."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:startTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Tactical operation may have a start time."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:endTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Tactical operation may have an end time."@en
+    ] .
+
+cacontology-tactical:ArrestOperationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:ArrestOperation ;
+    rdfs:label "Arrest Operation Shape"@en ;
+    rdfs:comment "Validation shape for arrest operation instances."@en ;
+    sh:property [
+        sh:path cacontology-tactical:arrestType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "warrant_arrest" "probable_cause_arrest" "consensual_arrest" "traffic_stop_arrest" "field_arrest" "coordinated_arrest" "sting_operation" "undercover_takedown" "multi_target_sweep" "surveillance_arrest" ) ;
+        sh:message "Arrest operation must specify arrest type from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:targetCount ;
+        sh:datatype xsd:nonNegativeInteger ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 50 ;
+        sh:message "Arrest operation must target between 1 and 50 individuals."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:resistanceExpected ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Arrest operation must specify if resistance is expected."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:weaponsExpected ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Arrest operation must specify if weapons are expected."@en
+    ] .
+
+# =============================================================================
+# TACTICAL EQUIPMENT SHAPES
+# =============================================================================
+
+cacontology-tactical:TacticalEquipmentShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:TacticalEquipment ;
+    rdfs:label "Tactical Equipment Shape"@en ;
+    rdfs:comment "Validation shape for tactical equipment instances."@en ;
+    sh:property [
+        sh:path cacontology-tactical:equipmentType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "protective_gear" "weapons" "communication" "surveillance" "breaching_tools" "medical_equipment" "vehicles" ) ;
+        sh:message "Tactical equipment must specify equipment type from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:equipmentStatus ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "available" "deployed" "maintenance" "repair" "retired" "reserved" ) ;
+        sh:message "Tactical equipment must specify equipment status from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:certificationRequired ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Tactical equipment must specify if certification is required."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:maintenanceInterval ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 365.0 ;
+        sh:message "Maintenance interval must be between 1 and 365 days."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:lastMaintenance ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Tactical equipment may specify last maintenance date."@en
+    ] .
+
+# =============================================================================
+# TEMPORAL VALIDATION SHAPES
+# =============================================================================
+
+cacontology-tactical:TemporalValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:TacticalOperation ;
+    rdfs:label "Temporal Validation Shape"@en ;
+    rdfs:comment "Validates temporal consistency in tactical operations."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Operation start time must be before end time when both are specified."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this uco-core:startTime ?start ;
+                      uco-core:endTime ?end .
+                FILTER (?start >= ?end)
+            }
+        """
+    ] .
+
+cacontology-tactical:MaintenanceTimingShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:TacticalEquipment ;
+    rdfs:label "Maintenance Timing Shape"@en ;
+    rdfs:comment "Validates equipment maintenance timing."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-tactical" ;
+                sh:namespace "https://cacontology.projectvic.org/tactical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Equipment should not be overdue for maintenance."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this cacontology-tactical:lastMaintenance ?lastMaint ;
+                      cacontology-tactical:maintenanceInterval ?interval .
+                FILTER ((NOW() - ?lastMaint) > (?interval * 24 * 60 * 60))
+            }
+        """
+    ] .
+
+# =============================================================================
+# DATA QUALITY SHAPES
+# =============================================================================
+
+cacontology-tactical:DataQualityShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:TacticalOperation ;
+    rdfs:label "Data Quality Shape"@en ;
+    rdfs:comment "Validates data quality for tactical operations."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minLength 5 ;
+        sh:maxLength 200 ;
+        sh:message "Label should be between 5 and 200 characters when provided."@en
+    ] ;
+    sh:property [
+        sh:path rdfs:comment ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minLength 10 ;
+        sh:maxLength 1000 ;
+        sh:message "Comment should be between 10 and 1000 characters when provided."@en
+    ] .
+
+# =============================================================================
+# ARREST OPERATION SHAPES (Miami CAC Case Enhancement)
+# =============================================================================
+
+cacontology-tactical:ArrestOperationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:ArrestOperation ;
+    rdfs:label "Arrest Operation Shape"@en ;
+    rdfs:comment "Validation shape for arrest operations in CAC investigations."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:datatype rdf:langString ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Arrest operation should have a label."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:targetCount ;
+        sh:datatype xsd:nonNegativeInteger ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 100 ;
+        sh:message "Target count should be between 1 and 100."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:startTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "May specify the arrest operation time."@en
+    ] .
+
+# =============================================================================
+# BOOKING ACTION SHAPES (Miami CAC Case Enhancement)
+# =============================================================================
+
+cacontology-tactical:BookingActionShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:BookingAction ;
+    rdfs:label "Booking Action Shape"@en ;
+    rdfs:comment "Validation shape for booking actions after arrest."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:datatype rdf:langString ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Booking action should have a label."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:bookingDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "May specify the booking date."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:bookingOfficer ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "May specify the booking officer."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:occursAtFacility ;
+        sh:class cacontology-tactical:CorrectionalFacility ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "May link to the correctional facility."@en
+    ] .
+
+# =============================================================================
+# CORRECTIONAL FACILITY SHAPES (Miami CAC Case Enhancement)
+# =============================================================================
+
+cacontology-tactical:CorrectionalFacilityShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:CorrectionalFacility ;
+    rdfs:label "Correctional Facility Shape"@en ;
+    rdfs:comment "Validation shape for correctional facilities."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:datatype rdf:langString ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Correctional facility should have a label."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:correctionalFacilityName ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minLength 1 ;
+        sh:maxLength 200 ;
+        sh:message "Facility name should be between 1 and 200 characters."@en
+    ] .
+
+# =============================================================================
+# IMMIGRATION HOLD SHAPES (Miami CAC Case Enhancement)
+# =============================================================================
+
+cacontology-tactical:ImmigrationHoldShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:ImmigrationHold ;
+    rdfs:label "Immigration Hold Shape"@en ;
+    rdfs:comment "Validation shape for immigration holds on arrested suspects."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:datatype rdf:langString ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Immigration hold should have a label."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:immigrationStatus ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "May specify the immigration status."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:immigrationHoldReason ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "May specify the reason for immigration hold."@en
+    ] .
+
+# =============================================================================
+# INTERVIEW WITHOUT COUNSEL SHAPES (Miami CAC Case Enhancement)
+# =============================================================================
+
+cacontology-tactical:InterviewWithoutCounselShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:InterviewWithoutCounsel ;
+    rdfs:label "Interview Without Counsel Shape"@en ;
+    rdfs:comment "Validation shape for interviews conducted without legal counsel."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:datatype rdf:langString ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Interview should have a label."@en
+    ] .
+
+# =============================================================================
+# ARREST REPORT SHAPES (Miami CAC Case Enhancement)
+# =============================================================================
+
+cacontology-tactical:ArrestReportShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-tactical:ArrestReport ;
+    rdfs:label "Arrest Report Shape"@en ;
+    rdfs:comment "Validation shape for arrest report provenance records."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:datatype rdf:langString ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Arrest report should have a label."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:reportDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "May specify the report date."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-tactical:documentsArrest ;
+        sh:class cacontology-tactical:ArrestOperation ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "May link to the arrest operation documented."@en
+    ] .

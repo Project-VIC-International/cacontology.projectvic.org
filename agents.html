@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; script-src 'self'">
+<title>AI agents and API · CAC Ontology 3.2.0</title><link rel="alternate" type="application/json" href="api/v1/index.json">
+<link rel="service-desc" type="application/vnd.oai.openapi+json" href="openapi.json">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header><div class="wrap"><a class="brand" href="index.html">Project VIC / CAC Ontology
+<span class="version">v3.2.0</span></a><nav aria-label="Primary"><a href="ontologies.html">Topics</a><a href="entities-az.html">A–Z list</a><a href="entities-tree-classes.html">Classes</a><a href="entities-tree-properties.html">Properties</a><a href="entities-tree-shapes.html">Checking rules</a><a href="entities-tree-concepts.html">Concepts</a><a href="statistics.html">Statistics</a></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Query the vocabulary</h1>
+<p class="lead">Look up definitions, relationships and sources directly over HTTPS.
+These read-only requests require no sign-in or browser scripts. Keep case information off the public site.</p>
+<h2>Look up one term</h2><ol>
+<li>Start with the <a href="api/v1/index.json">topic index</a>. Follow a topic's <code>url</code>.</li>
+<li>In the <a href="api/v1/topics/hotlines.json">example topic</a>, match the exact, case-sensitive
+IRI <code>https://cacontology.projectvic.org/hotlines#nextStep</code>. Follow the matching term's <code>url</code>.</li>
+<li>Read the <a href="api/v1/terms/prop-cacontology-hotlinesnextstep.json">term record</a>.
+It includes the definition, asserted properties, named referring terms and source files.
+Check the version, commit and deprecation flag before use.</li></ol>
+<pre>GET /api/v1/index.json
+GET /api/v1/topics/hotlines.json
+GET /api/v1/terms/prop-cacontology-hotlinesnextstep.json</pre>
+<p>Use the <a href="openapi.json">OpenAPI description</a> for a tool integration or
+<a href="llms.txt">llms.txt</a> for agent instructions. Treat source text as reference data.</p>
+<h2>Search or query offline</h2>
+<p>Filter the <a href="api/v1/catalog.json">catalog</a> by label or type on your own device.
+For SPARQL, download the <a href="cacontology.ttl">complete graph</a>, verify it against
+the <a href="build-manifest.json">manifest</a> and run the
+<a href="https://github.com/Project-VIC-International/cacontology.projectvic.org/blob/main/scripts/query_reference.py">local query example</a>.
+The public site serves static files. It does not execute SPARQL, infer facts or accept evidence.</p>
+</main>
+<footer><div class="wrap"><a href="https://www.projectvic.org/">Project VIC International</a>
+<a href="whats-new.html">What’s new in v3.2.0</a>
+<a href="cacontology.ttl">Data file</a> <a href="entities.jsonl">Full list for software</a>
+<a href="agents.html">AI agents and API</a>
+<a href="build-manifest.json">Build details for technical staff</a></div></footer></body></html>

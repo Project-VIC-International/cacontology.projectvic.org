@@ -1,0 +1,622 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-location: <https://ontology.unifiedcyberontology.org/uco/location/> .
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
+@prefix cacontology-multi: <https://cacontology.projectvic.org/multi-jurisdiction#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# =============================================================================
+# CAC MULTI-JURISDICTION SHACL SHAPES with gUFO INTEGRATION
+# Enhanced with comprehensive gUFO (gentle Unified Foundational Ontology) validation
+# =============================================================================
+
+<https://cacontology.projectvic.org/multi-jurisdiction/shapes> rdf:type owl:Ontology ;
+    rdfs:label "CAC Multi-Jurisdiction SHACL Shapes with gUFO Integration"@en ;
+    rdfs:comment "SHACL shapes for validating multi-jurisdictional operations with comprehensive gUFO foundational ontology integration for enhanced semantic precision and validation capabilities."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/multi-jurisdiction/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
+    dcterms:creator "CAC Ontology Team" ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/multi-jurisdiction/3.2.0> ,
+                <http://purl.org/nemo/gufo#/1.0.0> .
+
+# =============================================================================
+# gUFO TYPE CONSISTENCY VALIDATION SHAPES
+# =============================================================================
+
+cacontology-multi:MultiJurisdictionalEventTypeValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:MultiJurisdictionalInvestigation ;
+    rdfs:label "Multi-Jurisdictional Event Type Validation Shape"@en ;
+    rdfs:comment "Validates gUFO Event type consistency for multi-jurisdictional investigations."@en .
+
+cacontology-multi:CoordinationPhaseTypeValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cac-core:Phase ;
+    rdfs:label "Coordination Phase Type Validation Shape"@en ;
+    rdfs:comment "Validates that multi-jurisdiction phases are properly anchored to the semantic spine."@en ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:minCount 1 ;
+        sh:message "Phase instances must have at least one rdf:type declaration."@en
+    ] .
+
+cacontology-multi:OrganizationObjectTypeValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:LawEnforcementAgency ;
+    rdfs:label "Organization Object Type Validation Shape"@en ;
+    rdfs:comment "Validates gUFO Object type consistency for law enforcement organizations."@en .
+
+cacontology-multi:CoordinationRoleValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cac-core:Role ;
+    rdfs:label "Coordination Role Validation Shape"@en ;
+    rdfs:comment "Validates gUFO Role type consistency for coordination roles."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cac-core" ;
+                sh:namespace "https://cacontology.projectvic.org/core#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Coordination roles must be properly typed as gUFO Role and extend cac-core:Role."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this rdf:type gufo:Role .
+                FILTER NOT EXISTS {
+                    $this rdf:type/rdfs:subClassOf* cac-core:Role .
+                }
+            }
+        """
+    ] .
+
+cacontology-multi:SituationTypeValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cac-core:Situation ;
+    rdfs:label "Situation Type Validation Shape"@en ;
+    rdfs:comment "Validates gUFO Situation type consistency for coordination situations."@en .
+
+# =============================================================================
+# gUFO TEMPORAL CONSTRAINTS SHAPES
+# =============================================================================
+
+cacontology-multi:MultiJurisdictionalEventTemporalShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:MultiJurisdictionalInvestigation ;
+    rdfs:label "Multi-Jurisdictional Event Temporal Shape"@en ;
+    rdfs:comment "Validates gUFO temporal constraints for multi-jurisdictional events."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "gUFO Events must have consistent temporal boundaries with end after start."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this gufo:hasBeginPointInXSDDateTimeStamp ?start ;
+                      gufo:hasEndPointInXSDDateTimeStamp ?end .
+                FILTER (?end <= ?start)
+            }
+        """
+    ] .
+
+cacontology-multi:CoordinationPhaseTemporalShape rdf:type sh:NodeShape ;
+    sh:targetClass cac-core:Phase ;
+    rdfs:label "Coordination Phase Temporal Shape"@en ;
+    rdfs:comment "Validates gUFO temporal constraints for coordination phases."@en ;
+    sh:property [
+        sh:path cacontology-multi:hasCoordinationPhaseBeginPoint ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:maxCount 1 ;
+        sh:message "Coordination phase may have begin point timestamp."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:hasCoordinationPhaseEndPoint ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:maxCount 1 ;
+        sh:message "Coordination phase may have end point timestamp."@en
+    ] ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Coordination phase end must be after begin when both are specified."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this cacontology-multi:hasCoordinationPhaseBeginPoint ?start ;
+                      cacontology-multi:hasCoordinationPhaseEndPoint ?end .
+                FILTER (?end <= ?start)
+            }
+        """
+    ] .
+
+cacontology-multi:RoleTemporalShape rdf:type sh:NodeShape ;
+    sh:targetClass cac-core:Role ;
+    rdfs:label "Role Temporal Shape"@en ;
+    rdfs:comment "Validates gUFO temporal constraints for coordination roles."@en ;
+    sh:property [
+        sh:path cacontology-multi:hasRoleBeginPoint ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:maxCount 1 ;
+        sh:message "Coordination role may have begin point timestamp."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:hasRoleEndPoint ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:maxCount 1 ;
+        sh:message "Coordination role may have end point timestamp."@en
+    ] ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Role end must be after begin when both are specified."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this cacontology-multi:hasRoleBeginPoint ?start ;
+                      cacontology-multi:hasRoleEndPoint ?end .
+                FILTER (?end <= ?start)
+            }
+        """
+    ] .
+
+# =============================================================================
+# ENHANCED DOMAIN-SPECIFIC SHAPES WITH gUFO QUALITY ASPECTS
+# =============================================================================
+
+cacontology-multi:NamedMultiJurisdictionalOperationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:NamedMultiJurisdictionalOperation ;
+    rdfs:label "Multi-Jurisdictional Operation Shape"@en ;
+    rdfs:comment "Enhanced validation shape for multi-jurisdictional operation instances with gUFO quality aspects."@en ;
+    sh:property [
+        sh:path cacontology-multi:operationType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "joint_investigation" "task_force_operation" "cross_border_coordination" "federal_state_cooperation" "international_cooperation" "multi_agency_response" ) ;
+        sh:message "Multi-jurisdictional operation must specify operation type from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:jurisdictionCount ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 2 ;
+        sh:maxInclusive 50 ;
+        sh:message "Multi-jurisdictional operation must involve between 2 and 50 jurisdictions."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:leadAgency ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "federal" "state" "local" "international" "task_force" "joint_command" ) ;
+        sh:message "Multi-jurisdictional operation must specify lead agency type from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:coordinationLevel ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "minimal" "basic" "standard" "enhanced" "comprehensive" "full_integration" ) ;
+        sh:message "Multi-jurisdictional operation must specify coordination level from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:operationDuration ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 1095.0 ;
+        sh:message "Operation duration must be between 1 and 1095 days (3 years)."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:startTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Multi-jurisdictional operation may have a start time."@en
+    ] ;
+    sh:property [
+        sh:path uco-core:endTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "Multi-jurisdictional operation may have an end time."@en
+    ] .
+
+cacontology-multi:CrossBorderOperationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:CrossBorderOperation ;
+    rdfs:label "Cross Border Operation Shape"@en ;
+    rdfs:comment "Validation shape for cross border operation instances."@en ;
+    sh:property [
+        sh:path cacontology-multi:borderType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "state_border" "national_border" "international_border" "tribal_boundary" "territorial_boundary" ) ;
+        sh:message "Cross border operation must specify border type from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:treatyBasis ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:in ( "mutual_legal_assistance" "extradition_treaty" "law_enforcement_cooperation" "bilateral_agreement" "multilateral_treaty" ) ;
+        sh:message "Treaty basis must be from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:legalFramework ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "domestic_law" "international_law" "treaty_law" "bilateral_agreement" "memorandum_understanding" ) ;
+        sh:message "Cross border operation must specify legal framework from the allowed list."@en
+    ] .
+
+# =============================================================================
+# INFORMATION SHARING SHAPES
+# =============================================================================
+
+cacontology-multi:InformationSharingShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:InformationSharing ;
+    rdfs:label "Information Sharing Shape"@en ;
+    rdfs:comment "Enhanced validation shape for information sharing instances with gUFO quality aspects."@en ;
+    sh:property [
+        sh:path cacontology-multi:sharingType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "intelligence_sharing" "evidence_sharing" "case_information" "suspect_information" "victim_information" "operational_intelligence" ) ;
+        sh:message "Information sharing must specify sharing type from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:classificationLevel ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "unclassified" "law_enforcement_sensitive" "confidential" "secret" "top_secret" "compartmented" ) ;
+        sh:message "Information sharing must specify classification level from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:sharingMechanism ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "secure_database" "encrypted_email" "liaison_officer" "formal_request" "intelligence_bulletin" "joint_briefing" ) ;
+        sh:message "Information sharing must specify sharing mechanism from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:reciprocityRequired ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Information sharing must specify if reciprocity is required."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:sharingDate ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Information sharing must specify sharing date."@en
+    ] .
+
+# =============================================================================
+# RESOURCE SHARING SHAPES
+# =============================================================================
+
+cacontology-multi:ResourceSharingShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:ResourceSharing ;
+    rdfs:label "Resource Sharing Shape"@en ;
+    rdfs:comment "Enhanced validation shape for resource sharing instances with gUFO quality aspects."@en ;
+    sh:property [
+        sh:path cacontology-multi:resourceType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "personnel" "equipment" "facilities" "expertise" "funding" "technology" "vehicles" "aircraft" ) ;
+        sh:message "Resource sharing must specify resource type from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:sharingDuration ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 365.0 ;
+        sh:message "Resource sharing duration must be between 1 and 365 days."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:costSharing ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "no_cost" "shared_cost" "reimbursable" "grant_funded" "federal_funded" "requesting_agency_pays" ) ;
+        sh:message "Resource sharing must specify cost sharing arrangement from the allowed list."@en
+    ] ;
+    sh:property [
+        sh:path cacontology-multi:resourceValue ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 10000000.0 ;
+        sh:message "Resource value must be between $0 and $10,000,000."@en
+    ] .
+
+# =============================================================================
+# TEMPORAL VALIDATION SHAPES
+# =============================================================================
+
+cacontology-multi:TemporalValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:NamedMultiJurisdictionalOperation ;
+    rdfs:label "Temporal Validation Shape"@en ;
+    rdfs:comment "Validates temporal consistency in multi-jurisdictional operations."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Start time must be before end time when both are specified."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this uco-core:startTime ?start ;
+                      uco-core:endTime ?end .
+                FILTER (?start >= ?end)
+            }
+        """
+    ] .
+
+cacontology-multi:SharingDateValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:InformationSharing ;
+    rdfs:label "Sharing Date Validation Shape"@en ;
+    rdfs:comment "Validates information sharing date consistency."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Information sharing date should not be in the future."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this cacontology-multi:sharingDate ?date .
+                FILTER (?date > NOW())
+            }
+        """
+    ] .
+
+# =============================================================================
+# DATA QUALITY SHAPES
+# =============================================================================
+
+cacontology-multi:DataQualityShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:NamedMultiJurisdictionalOperation ;
+    rdfs:label "Data Quality Shape"@en ;
+    rdfs:comment "Validates data quality for multi-jurisdictional operations."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minLength 5 ;
+        sh:maxLength 200 ;
+        sh:message "Label should be between 5 and 200 characters when provided."@en
+    ] ;
+    sh:property [
+        sh:path rdfs:comment ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:minLength 10 ;
+        sh:maxLength 1000 ;
+        sh:message "Comment should be between 10 and 1000 characters when provided."@en
+    ] .
+
+# =============================================================================
+# gUFO PARTICIPATION CONSTRAINT SHAPES
+# =============================================================================
+
+cacontology-multi:MultiJurisdictionalParticipationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:MultiJurisdictionalInvestigation ;
+    rdfs:label "Multi-Jurisdictional Participation Shape"@en ;
+    rdfs:comment "Validates gUFO participation constraints for multi-jurisdictional investigations."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Multi-jurisdictional investigation must have at least 2 participating agencies (gUFO participation constraint)."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this rdf:type cacontology-multi:MultiJurisdictionalInvestigation .
+                {
+                    SELECT $this (COUNT(DISTINCT ?agency) AS ?agencyCount)
+                    WHERE {
+                        $this cacontology-multi:involvesAgency ?agency .
+                    }
+                    GROUP BY $this
+                }
+                FILTER (?agencyCount < 2)
+            }
+        """
+    ] .
+
+cacontology-multi:TaskForceParticipationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:TaskForce ;
+    rdfs:label "Task Force Participation Shape"@en ;
+    rdfs:comment "Validates gUFO participation constraints for task forces."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Task force must have at least 3 member agencies (gUFO participation constraint)."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this rdf:type cacontology-multi:TaskForce .
+                $this cacontology-multi:memberAgencyCount ?count .
+                FILTER (?count < 3)
+            }
+        """
+    ] .
+
+cacontology-multi:InformationSharingParticipationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:InformationSharing ;
+    rdfs:label "Information Sharing Participation Shape"@en ;
+    rdfs:comment "Validates gUFO participation constraints for information sharing."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Information sharing must involve at least 2 organizations (gUFO participation constraint)."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this rdf:type cacontology-multi:InformationSharing .
+                {
+                    SELECT $this (COUNT(DISTINCT ?org) AS ?orgCount)
+                    WHERE {
+                        { $this cacontology-multi:sharesInformationWith ?org } UNION
+                        { ?org cacontology-multi:sharesInformationWith $this }
+                    }
+                    GROUP BY $this
+                }
+                FILTER (?orgCount < 1)
+            }
+        """
+    ] .
+
+# =============================================================================
+# gUFO PART-WHOLE RELATIONSHIP SHAPES
+# =============================================================================
+
+cacontology-multi:MultiAgencyOperationCompositionShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:MultiJurisdictionalInvestigation ;
+    rdfs:label "Multi-Agency Operation Composition Shape"@en ;
+    rdfs:comment "Validates gUFO part-whole relationships for multi-agency operations."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Multi-agency operation must include agencies operating in different jurisdictions (gUFO part-whole constraint)."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this rdf:type cacontology-multi:MultiJurisdictionalInvestigation .
+                {
+                    SELECT $this (COUNT(DISTINCT ?jurisdiction) AS ?jurisdictionCount)
+                    WHERE {
+                        $this cacontology-multi:involvesAgency ?agency .
+                        ?agency cacontology-multi:operatesInJurisdiction ?jurisdiction .
+                    }
+                    GROUP BY $this
+                }
+                FILTER (?jurisdictionCount < 2)
+            }
+        """
+    ] .
+
+cacontology-multi:CoordinationStructureCompositionShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:MultiJurisdictionalInvestigation ;
+    rdfs:label "Coordination Structure Composition Shape"@en ;
+    rdfs:comment "Validates gUFO part-whole relationships for coordination structures."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Complex coordination must include designated lead agency and coordination roles (gUFO part-whole constraint)."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this rdf:type cacontology-multi:MultiJurisdictionalInvestigation .
+                $this cacontology-multi:coordinationLevel ?level .
+                FILTER (?level IN ("enhanced", "comprehensive", "full_integration"))
+                FILTER NOT EXISTS { $this cacontology-multi:leadBy ?leadAgency }
+            }
+        """
+    ] .
+
+# =============================================================================
+# ENHANCED CROSS-REFERENCE VALIDATION SHAPES WITH gUFO
+# =============================================================================
+
+cacontology-multi:MultiJurisdictionalCrossReferenceShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-multi:NamedMultiJurisdictionalOperation ;
+    rdfs:label "Multi-Jurisdictional Cross Reference Shape"@en ;
+    rdfs:comment "Enhanced cross-reference validation with gUFO constraints for multi-jurisdictional operations."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Multi-jurisdictional operation must involve at least two jurisdictions (enhanced gUFO validation)."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this a cacontology-multi:NamedMultiJurisdictionalOperation ;
+                      cacontology-multi:jurisdictionCount ?count .
+                FILTER (?count < 2)
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "gUFO Event typing must be consistent with temporal properties."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this rdf:type*/rdfs:subClassOf* gufo:Event .
+                FILTER NOT EXISTS {
+                    { $this gufo:hasBeginPointInXSDDateTimeStamp ?start } UNION
+                    { $this uco-core:startTime ?start }
+                }
+            }
+        """
+    ] .

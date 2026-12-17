@@ -1,0 +1,1459 @@
+{
+  "dependencies": {
+    "pyparsing": "3.3.4",
+    "rdflib": "7.6.0"
+  },
+  "generator_commit": "106676a8f55852b65391efaacf67806a19ec2f97",
+  "generator_dirty": false,
+  "locked_wheels": [
+    {
+      "purl": "pkg:pypi/pip@26.3.1",
+      "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
+    },
+    {
+      "purl": "pkg:pypi/pyparsing@3.3.4",
+      "sha256": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac"
+    },
+    {
+      "purl": "pkg:pypi/rdflib@7.6.0",
+      "sha256": "30c0a3ebf4c0e09215f066be7246794b6492e054e782d7ac2a34c9f70a15e0dd"
+    }
+  ],
+  "ontology": {
+    "commit": "9040e533a270878464416b319623297dccfc846d",
+    "files": [
+      {
+        "iri": "https://cacontology.projectvic.org/ai-csam/shapes",
+        "path": "ontology/cacontology-ai-csam-shapes.ttl",
+        "sha256": "d07d040973cfc74d294214fd90c490e9ae1754e43504a487e317b4c2d9daf61c",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/ai-csam/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/ai-csam",
+        "path": "ontology/cacontology-ai-csam.ttl",
+        "sha256": "ec51d4dca6e03b40398b4146591e1663589df7e212c94b9b24de2a66f68c25fb",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/ai-csam/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/analyst-wellbeing/shapes",
+        "path": "ontology/cacontology-analyst-wellbeing-shapes.ttl",
+        "sha256": "34e48f32b17967fd2cdb8d6188368da2a088bbc3b0f744ed3d171d83863fe6b5",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/analyst-wellbeing/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/analyst-wellbeing",
+        "path": "ontology/cacontology-analyst-wellbeing.ttl",
+        "sha256": "ab3d29163e28cc424ea56633114906af5e02521f5d20c1fea4da8ce41d14ef27",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/analyst-wellbeing/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/asset-forfeiture/shapes",
+        "path": "ontology/cacontology-asset-forfeiture-shapes.ttl",
+        "sha256": "12224cb5c9c671fe606b8c2974753889caf9a5101e329d82d3f5bd54795a8931",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/asset-forfeiture/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/asset-forfeiture",
+        "path": "ontology/cacontology-asset-forfeiture.ttl",
+        "sha256": "eaeb34f06f757a7eda3ec4107c31c3b8ca2a7024fc3e7cbccc93d11e839bd09a",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/asset-forfeiture/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/athletic/shapes",
+        "path": "ontology/cacontology-athletic-exploitation-shapes.ttl",
+        "sha256": "91fcdb8840f90f6680f36a26e8e121c8df46b6d5bfa94168f03b2147e915361e",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/athletic/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/athletic",
+        "path": "ontology/cacontology-athletic-exploitation.ttl",
+        "sha256": "39fb0447f43cf529d28b13e42f88deaa981f8e01a8605b099ade8653ec5c25f8",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/athletic/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/bridge/case",
+        "path": "ontology/cacontology-bridge-case.ttl",
+        "sha256": "072f4c16a5f75d57129ff4d4f63be52854d66bc352504a4e4786e644a208006a",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/bridge/case/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/bridge/gufo",
+        "path": "ontology/cacontology-bridge-gufo.ttl",
+        "sha256": "424c803aebfd9860707348eb985f89b929ced127f1603516c72cd6bb8d8d1ae3",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/bridge/gufo/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/bridge/uco",
+        "path": "ontology/cacontology-bridge-uco.ttl",
+        "sha256": "cca65e0c60f17b6022665caf5d7fba54404ede8c4eae2f932aa20fe4b713dcd3",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/bridge/uco/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/case-management/shapes",
+        "path": "ontology/cacontology-case-management-shapes.ttl",
+        "sha256": "792938248665502ab047e74c98228ef1c0b65b98b7c810be648511baafbcc35a",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/case-management/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/case-management",
+        "path": "ontology/cacontology-case-management.ttl",
+        "sha256": "6d7f35ab92a62b1fd55b93b9c0a4be128f46fb43fb9dc8c900aa40cd51e1f598",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/case-management/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/claims/shapes",
+        "path": "ontology/cacontology-claims-shapes.ttl",
+        "sha256": "ce0abf879f27071f2983697fef90bf14ca5e416dfcfff077f918fe8391f684da",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/claims/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/claims",
+        "path": "ontology/cacontology-claims.ttl",
+        "sha256": "e5375d01329533c4abebfee3a5530138a4a70bb645285aefbdc943fc9598fa8a",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/claims/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/communications/shapes",
+        "path": "ontology/cacontology-communications-shapes.ttl",
+        "sha256": "0dc52789a6c3431b5db27a1f21181f62be9ab1e1f43a484bab1f7c76da756dde",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/communications/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/communications",
+        "path": "ontology/cacontology-communications.ttl",
+        "sha256": "f512450d587e9635e5dd2c52200b92146568e80a1bdc08e60c38620dea36a0af",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/communications/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/shapes",
+        "path": "ontology/cacontology-core-shapes.ttl",
+        "sha256": "f06ebc4449790f5831cd49fb7127f2a1684471962b73e3fd04cb5e6c80134999",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/core/shapes",
+        "path": "ontology/cacontology-core-spine-shapes.ttl",
+        "sha256": "8ab1d757df67c994b90f856ff3ccbbe34c3d4c4c365fc906c86d1294eaadd23b",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/core/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/core",
+        "path": "ontology/cacontology-core-spine.ttl",
+        "sha256": "1ed781552043bf6f8b389a9e051604d99bb52207bad3eaca955c8d3250e6ec4d",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/core/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org",
+        "path": "ontology/cacontology-core.ttl",
+        "sha256": "60212f51d3a8b6b4cec3b96541a40ffbc7ae960ee6de177ab1aa3c021eae9369",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/custodial/shapes",
+        "path": "ontology/cacontology-custodial-shapes.ttl",
+        "sha256": "b314565413bccdd363c432833e0b5c3b4092bc942f89b1219ec7204f9f797858",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/custodial/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/custodial",
+        "path": "ontology/cacontology-custodial.ttl",
+        "sha256": "a86f506e42b7b76f03b1b6de6e4d566b9d341635813a26bd2f63131d9dc9aea3",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/custodial/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/detection/shapes",
+        "path": "ontology/cacontology-detection-shapes.ttl",
+        "sha256": "fba8fbb95bf35962aa26c19b24fd1d133bd016d7e0d4c7b5b905ddf301bdcafe",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/detection/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/detection",
+        "path": "ontology/cacontology-detection.ttl",
+        "sha256": "583fd1bdaeaf3b7b0fe91037091f6b899731a8d6f0d602de086b6b50de12ccc0",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/detection/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/educational/shapes",
+        "path": "ontology/cacontology-educational-exploitation-shapes.ttl",
+        "sha256": "b801bc01420deedb4db9deafec38b94783d0eb8c8d32d4abe48fb94fb10e444f",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/educational/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/educational",
+        "path": "ontology/cacontology-educational-exploitation.ttl",
+        "sha256": "222a83fdb0b307d82df72c4eaaaed8f02e1b190a2b4bd2e1f1f5f6556a89378d",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/educational/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/extremist-enterprises/shapes",
+        "path": "ontology/cacontology-extremist-enterprises-shapes.ttl",
+        "sha256": "f31b688c2ae5f4d5415179430fd14fa19de69278ecf4f6d035113d19161f16ff",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/extremist-enterprises/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/extremist-enterprises",
+        "path": "ontology/cacontology-extremist-enterprises.ttl",
+        "sha256": "b6181a72dded54e326789371b99b156a1c72d4a7edb938aad9e4f6ac8c3908f5",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/extremist-enterprises/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/forensics/extended-shapes",
+        "path": "ontology/cacontology-forensics-extended-shapes.ttl",
+        "sha256": "b8aac80b61f43e7bba626e8516788867eaacfe86fa9af770b67fff4c2c536939",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/forensics/extended-shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/forensics/shapes",
+        "path": "ontology/cacontology-forensics-shapes.ttl",
+        "sha256": "1d6fc7984b1f65162d9af59f603a8856e96968aa20d9ad4100e21ab692ce2b48",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/forensics/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/forensics",
+        "path": "ontology/cacontology-forensics.ttl",
+        "sha256": "80608cae95c4284cb2f8e11d2dc875624d7487a4e909306e57df9299e2711453",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/forensics/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/grooming/shapes",
+        "path": "ontology/cacontology-grooming-shapes.ttl",
+        "sha256": "b50876c9aaa8cc3061ec00ee1a7d41ff2c7389287becb983c6180caacc525eef",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/grooming/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/grooming",
+        "path": "ontology/cacontology-grooming.ttl",
+        "sha256": "6f79d353ad37c8108f9d00520bfab545e91c8ccb807980ebd95793cec7fa3371",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/grooming/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/hotlines/shapes",
+        "path": "ontology/cacontology-hotlines-shapes.ttl",
+        "sha256": "4c8a82ed8cb894cb7e01432114de804a5b540b93fe0defe0fcf64cca2c0f718d",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/hotlines/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/hotlines",
+        "path": "ontology/cacontology-hotlines.ttl",
+        "sha256": "5eecc098e4df2b8bda44444a719a19bc114a2f01c70b98f9f94f95f09563317b",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/hotlines/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/institutional-exploitation/shapes",
+        "path": "ontology/cacontology-institutional-exploitation-shapes.ttl",
+        "sha256": "a469a916f45dad5f66cddbb9f01658e65a3747144882b22084e09b10b1503566",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/institutional-exploitation/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/institutional-exploitation",
+        "path": "ontology/cacontology-institutional-exploitation.ttl",
+        "sha256": "abd1f553f9caec563f897aa910e8357380d3d8859b6b7b408f61da166a6100a8",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/institutional-exploitation/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/integration-patterns",
+        "path": "ontology/cacontology-integration-patterns.ttl",
+        "sha256": "424e7d59e20af590d0b765c59d2cb90655c50b419f9a30b14d80facec6e0b9d9",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/integration-patterns/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/international/shapes",
+        "path": "ontology/cacontology-international-shapes.ttl",
+        "sha256": "e1785f803070d044ac9b2e9051396b29f4317a4bc9ffc8b233f99a5cd2317e3a",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/international/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/international",
+        "path": "ontology/cacontology-international.ttl",
+        "sha256": "84dd049d2200e522abccfd8ba52bd738ae17479328b21eeb5bc34a07ffb76061",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/international/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/investigation-coordination/shapes",
+        "path": "ontology/cacontology-investigation-coordination-shapes.ttl",
+        "sha256": "ada92a1cca9a7624bcc26d1adb9e1ba42abdc05dbc9e45b60e01e9fdd14596d8",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/investigation-coordination/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/investigation-coordination",
+        "path": "ontology/cacontology-investigation-coordination.ttl",
+        "sha256": "3e1b1312b938241d2207c35ecece1f20219d52f8c818a0fde826eabca981b5cd",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/investigation-coordination/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/law-enforcement-corruption/shapes",
+        "path": "ontology/cacontology-law-enforcement-corruption-shapes.ttl",
+        "sha256": "b3883e7698d8a1cc92938d8dfacd97d0e63ef742346110d665b4ed0f54383ca0",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/law-enforcement-corruption/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/law-enforcement-corruption",
+        "path": "ontology/cacontology-law-enforcement-corruption.ttl",
+        "sha256": "b2cb652ea00f09934ddd445895a1dd98e7b2386c9f61a2061be03b77783da642",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/law-enforcement-corruption/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/legal-harmonization/shapes",
+        "path": "ontology/cacontology-legal-harmonization-shapes.ttl",
+        "sha256": "78f306d060301350e01b3945a7c1ba7a5bccb269c8e08e4e8275a1aad3d69179",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/legal-harmonization/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/legal-harmonization",
+        "path": "ontology/cacontology-legal-harmonization.ttl",
+        "sha256": "ad8e022f96c04c2ca6d53fbb3f529dec89bedaa73108721827dd9baa8d6a27fa",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/legal-harmonization/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/legal-outcomes/shapes",
+        "path": "ontology/cacontology-legal-outcomes-shapes.ttl",
+        "sha256": "5d3dd82fb5dc9986bd435ecef2b5ded3fbbc0e5c0866ff0a0e0c079fa04a7e89",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/legal-outcomes/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/legal-outcomes",
+        "path": "ontology/cacontology-legal-outcomes.ttl",
+        "sha256": "67c662ec8edf6c4ce093a370bcfa27292034b0f8c96ac11b17b51117520cf705",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/legal-outcomes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/missing-child/shapes",
+        "path": "ontology/cacontology-missing-child-shapes.ttl",
+        "sha256": "fd2fbe20a9ffc52e3745edf4c8bc444945b38cdac0fc838ccae1445992ec2c7f",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/missing-child/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/missing-child",
+        "path": "ontology/cacontology-missing-child.ttl",
+        "sha256": "085a54d695d26b267f3a9f55e6356ed85d9a87015a28a8596b8f489aa17439ff",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/missing-child/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/multi-jurisdiction/shapes",
+        "path": "ontology/cacontology-multi-jurisdiction-shapes.ttl",
+        "sha256": "72c30a82a84121a5d40b980a30b56a58cb511f40e36cfdaef22d12171f547b6a",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/multi-jurisdiction/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/multi-jurisdiction",
+        "path": "ontology/cacontology-multi-jurisdiction.ttl",
+        "sha256": "4c89e6590759240b4144c912b004dc733cea23b45c117a1ca90b5de3411421d7",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/multi-jurisdiction/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/partnerships/shapes",
+        "path": "ontology/cacontology-partnerships-shapes.ttl",
+        "sha256": "b4f43d600c1490e234278909f56c907701e5d83fdce1edecdb7e246fba955122",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/partnerships/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/partnerships",
+        "path": "ontology/cacontology-partnerships.ttl",
+        "sha256": "bbabdea7009c13b054b3c914e73f869f016626b7d6679577d15b675a8f2ed6a2",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/partnerships/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/physical/shapes",
+        "path": "ontology/cacontology-physical-evidence-shapes.ttl",
+        "sha256": "b4a2db17cbcd8b9dc7dfcf7ba99eccb57892c5d1f6080f36f97e54c66d6f71b6",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/physical/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/physical",
+        "path": "ontology/cacontology-physical-evidence.ttl",
+        "sha256": "476e933b24efac1410ce76d4577fab451bead4e882e1c937c77ea2be206486a8",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/physical/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/infrastructure/shapes",
+        "path": "ontology/cacontology-platform-infrastructure-shapes.ttl",
+        "sha256": "e069cf8c0badccd1cea26a33b18a4abb180a78b9f81b5640feb1efe0085cf09e",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/infrastructure/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/infrastructure",
+        "path": "ontology/cacontology-platform-infrastructure.ttl",
+        "sha256": "a5de5cc125aa2b0b01ba035c156814cd3951d038ccf6946754996ed857efd56e",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/infrastructure/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/platforms/shapes",
+        "path": "ontology/cacontology-platforms-shapes.ttl",
+        "sha256": "460800a9dfffa4e85fad4390e00d14f28a631013b1cf1c8f3ebb068c3fc309d0",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/platforms/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/platforms",
+        "path": "ontology/cacontology-platforms.ttl",
+        "sha256": "0da259c42131a1ee746f8e43d65abe77c889ac1e3eb2031797281ee5e7c160c9",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/platforms/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/prevention/shapes",
+        "path": "ontology/cacontology-prevention-shapes.ttl",
+        "sha256": "8596772e7f03102f31b3792f2f67b3412c0cbf0598e5ab0d68909a4614c03f1e",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/prevention/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/prevention",
+        "path": "ontology/cacontology-prevention.ttl",
+        "sha256": "f04fc80ca99babc0566177007be5c8d0ff0a33a7ffcd13bf2cc6df4a6c7509b9",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/prevention/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/production/shapes",
+        "path": "ontology/cacontology-production-shapes.ttl",
+        "sha256": "2735abd9e5622b35fd74ca8cb428be5d93dc267c2b6a933dacddf5e8bbce036e",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/production/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/production",
+        "path": "ontology/cacontology-production.ttl",
+        "sha256": "a8c55590938152c1a36f58c7ac4333dc59b2fcffce3d4600ccf70749747712f0",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/production/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/recantation/shapes",
+        "path": "ontology/cacontology-recantation-shapes.ttl",
+        "sha256": "8b94bd0be7e0730f5817ad861d4a12560bdbd31b7e9a146c54ab6d97f93624c8",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/recantation/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/recantation",
+        "path": "ontology/cacontology-recantation.ttl",
+        "sha256": "b1924c5b57bcf84b3f214d2f5c250b54e9f1c51f12c9f902e2b92e99df0d3365",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/recantation/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/recruitment-networks/shapes",
+        "path": "ontology/cacontology-recruitment-networks-shapes.ttl",
+        "sha256": "b89d10548e138c3cdfbbcf4b3e5931923abd0715f22affdb85b5a1cc9357bcc8",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/recruitment-networks/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/recruitment-networks",
+        "path": "ontology/cacontology-recruitment-networks.ttl",
+        "sha256": "934ce225dde7a27e5141664aef0235fac44acf4cf31027825f76cc2b072317a8",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/recruitment-networks/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/soe/shapes",
+        "path": "ontology/cacontology-sadistic-online-exploitation-shapes.ttl",
+        "sha256": "5c7813bd06bbc3db8ffbb30b2aaa6a266722e1cb99ce8c2ce29b3f8346311686",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/soe/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/soe",
+        "path": "ontology/cacontology-sadistic-online-exploitation.ttl",
+        "sha256": "c003c6c4570521f99a43edaa9ba11edd5971ba6d3d2de12dd6ca60c6cc05f012",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/soe/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/sex-offender-registry/shapes",
+        "path": "ontology/cacontology-sex-offender-registry-shapes.ttl",
+        "sha256": "85d59b32445c9c70181d877c42ff356610decd67f68ad1e130cdf356e268050d",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/sex-offender-registry/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/sex-offender-registry",
+        "path": "ontology/cacontology-sex-offender-registry.ttl",
+        "sha256": "632ee474f0c1f7545cc35caf60899eb15ed32fba89562048c5884eff70030bce",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/sex-offender-registry/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/trafficking/shapes",
+        "path": "ontology/cacontology-sex-trafficking-shapes.ttl",
+        "sha256": "258241431baabb474c3d1cccc3e9c6e209f59e1b70c9e5314e4e65e6e2209d6f",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/trafficking/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/trafficking",
+        "path": "ontology/cacontology-sex-trafficking.ttl",
+        "sha256": "6572e912deb6bb1370594316c86531f7e2f19e11a669845c721d1ed38d9db825",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/trafficking/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/sextortion/shapes",
+        "path": "ontology/cacontology-sextortion-shapes.ttl",
+        "sha256": "e1224017c67633835eb0937b35321d9fb452d0177901b3cdac509b27fad9fb64",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/sextortion/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/sextortion",
+        "path": "ontology/cacontology-sextortion.ttl",
+        "sha256": "84e831c518bfbe617bb15d536bf20a6e09c2b598ac20738e4dc818381d1c0c73",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/sextortion/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/specialized-units/shapes",
+        "path": "ontology/cacontology-specialized-units-shapes.ttl",
+        "sha256": "cadd8f3579e813a30a2fed0a2b7561583877cb88eb92597b05eecc85add1df0e",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/specialized-units/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/specialized-units",
+        "path": "ontology/cacontology-specialized-units.ttl",
+        "sha256": "7f45211c2f38fd05eb02b930b8738691771a881454376a4bdf3b6276aa3dd0ee",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/specialized-units/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/abduction/shapes",
+        "path": "ontology/cacontology-stranger-abduction-shapes.ttl",
+        "sha256": "bd6956534b8e327906d48ca903fbbbaeefec9377e1bdea482a4a54d11c38edf8",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/abduction/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/abduction",
+        "path": "ontology/cacontology-stranger-abduction.ttl",
+        "sha256": "723587be7572f2c87c9b2af88c9e6e94b6df98bfac974943c5672b48f4b81952",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/abduction/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/street/shapes",
+        "path": "ontology/cacontology-street-recruitment-shapes.ttl",
+        "sha256": "b6e4c45d5a7a7fe10df1893bd71d9ca3e61cd666211415fafd438dd6044166da",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/street/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/street",
+        "path": "ontology/cacontology-street-recruitment.ttl",
+        "sha256": "538b224794ce1d1bac34ba49b2d1b8d16949e4ec20b3bb66d2ba44cf5a4e81c9",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/street/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/synthesis/shapes",
+        "path": "ontology/cacontology-synthesis-shapes.ttl",
+        "sha256": "60c40385ace47779770814bc889123d159ee91144751d19139fdac29e4d198eb",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/synthesis/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/synthesis",
+        "path": "ontology/cacontology-synthesis.ttl",
+        "sha256": "81e32ab0e4fb9d377d52199c92a3be04ab263b7a7f88788e18827e76c56beba2",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/synthesis/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/tactical/shapes",
+        "path": "ontology/cacontology-tactical-shapes.ttl",
+        "sha256": "01921778318929b9360ceeb10a9d4853f3dd135e6f6c8f74e96b594e09cfcd03",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/tactical/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/tactical",
+        "path": "ontology/cacontology-tactical.ttl",
+        "sha256": "9804d574711495c3fc7e77eadd671ff11b647987c5c8111a053a621980b65ae6",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/tactical/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/taskforce/shapes",
+        "path": "ontology/cacontology-taskforce-shapes.ttl",
+        "sha256": "fc39922644bd997e044d6a0e7a2292e1c5ba0ddb4974284d4e803d41179dd6c6",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/taskforce/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/taskforce",
+        "path": "ontology/cacontology-taskforce.ttl",
+        "sha256": "66872c1769520a5ade11243bee1661727d4d0d047aeb3ba34b0149702498beba",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/taskforce/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/temporal/shapes",
+        "path": "ontology/cacontology-temporal-shapes.ttl",
+        "sha256": "b5ab2c9156870fbf4b2a214aa5dae436bd12739308d1950ed0de8cd40d51c328",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/temporal/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/temporal",
+        "path": "ontology/cacontology-temporal.ttl",
+        "sha256": "0c2e5c5180c646cdae9cd6b6e9aece181b25c5028fb0dc54162c68494f97cf89",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/temporal/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/training/shapes",
+        "path": "ontology/cacontology-training-shapes.ttl",
+        "sha256": "3ace55e46d7afe9fd0a8f9ed38737deeea753ed8c29a124de14b55830108b715",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/training/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/training",
+        "path": "ontology/cacontology-training.ttl",
+        "sha256": "a67c27841a8da8c39608305ee894c1bc4731dce688504cafa2a7605596068cd8",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/training/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/undercover/shapes",
+        "path": "ontology/cacontology-undercover-shapes.ttl",
+        "sha256": "2d28662a3e947e4b7ac85d387f8bb765ccb96fd1aec13a3ee34a051cfa5362bf",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/undercover/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/undercover",
+        "path": "ontology/cacontology-undercover.ttl",
+        "sha256": "451563aca3b5928022f967cd38ddc2ea632b06425fd5aa2a8be16e08ef911d37",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/undercover/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/us/ncmec/shapes",
+        "path": "ontology/cacontology-us-ncmec-shapes.ttl",
+        "sha256": "a877bf6fa5e92c362cc8513d5fda516946b12cbc5b08b626fd016965005d67c8",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/us/ncmec/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/us/ncmec",
+        "path": "ontology/cacontology-us-ncmec.ttl",
+        "sha256": "1e170e1fa454ea1e49bf91506602b0d1ed914e30d69ab5e77a28ef5e2bd99fc6",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/us/ncmec/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/usa-federal-law/shapes",
+        "path": "ontology/cacontology-usa-federal-law-shapes.ttl",
+        "sha256": "39f9aaa568a391ba0821575c0d17b630418a7b7c26f4f44076776848d181b8a0",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/usa-federal-law/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/usa-federal-law",
+        "path": "ontology/cacontology-usa-federal-law.ttl",
+        "sha256": "1c6337ccc24fbab9ad0d21ba2a64a989724423927a188c64206dfa7357591916",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/usa-federal-law/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/usa-legislative/shapes",
+        "path": "ontology/cacontology-usa-legislative-shapes.ttl",
+        "sha256": "c04ddaa5d8867a9ef211505291e9c7fbf3ea2da549652b2daa219f4343d31916",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/usa-legislative/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/usa-legislative",
+        "path": "ontology/cacontology-usa-legislative.ttl",
+        "sha256": "40732b7750e5e0b7ff98560c57da626717c20b31b5fcc64ce6f916c5c7420b28",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/usa-legislative/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/victim-impact/shapes",
+        "path": "ontology/cacontology-victim-impact-shapes.ttl",
+        "sha256": "004bf8a3bcae2dd3e530996d9098221d0c48d9951b81a97694d504e28ceb9ec7",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/victim-impact/shapes/3.2.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/victim-impact",
+        "path": "ontology/cacontology-victim-impact.ttl",
+        "sha256": "3535bc893dec31a200d4634a8fd2f3f45700f90809ed682af86d8c57a1869c38",
+        "version": "3.2.0",
+        "version_iri": "https://cacontology.projectvic.org/victim-impact/3.2.0"
+      }
+    ],
+    "version": "3.2.0"
+  },
+  "previous_ontology": {
+    "commit": "93de063951b758dd68a27611638c177fcf910eab",
+    "files": [
+      {
+        "iri": "https://cacontology.projectvic.org/ai-csam/shapes",
+        "path": "ontology/cacontology-ai-csam-shapes.ttl",
+        "sha256": "ab8818f37357be772e5958bfef672af73950e378eb2aee6e9e500bfaba80ce0a",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/ai-csam/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/ai-csam",
+        "path": "ontology/cacontology-ai-csam.ttl",
+        "sha256": "8825e507f77095a5166d310fe2c533edb18bd7035f588fcaea767348e6d6d80e",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/ai-csam/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/analyst-wellbeing/shapes",
+        "path": "ontology/cacontology-analyst-wellbeing-shapes.ttl",
+        "sha256": "b259e095c3e26c1751b259b479b714bf078dc576514889186377cd04278484ad",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/analyst-wellbeing/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/analyst-wellbeing",
+        "path": "ontology/cacontology-analyst-wellbeing.ttl",
+        "sha256": "5544603774581865129981642bbc245261ab8e4f85ca9ba847d752f8436d8427",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/analyst-wellbeing/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/asset-forfeiture/shapes",
+        "path": "ontology/cacontology-asset-forfeiture-shapes.ttl",
+        "sha256": "6da616bc6c5b594d92a6550ab57a2bc9476a346530de0c7e5d754402fb4b48b8",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/asset-forfeiture/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/asset-forfeiture",
+        "path": "ontology/cacontology-asset-forfeiture.ttl",
+        "sha256": "01aa2f776546faa194fea8fce313120914685524b19623685e57f0badcb18daa",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/asset-forfeiture/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/athletic/shapes",
+        "path": "ontology/cacontology-athletic-exploitation-shapes.ttl",
+        "sha256": "05b0d9cb1636023d5dfe20214bb81f6fcd38eed267f8fd6ee1b770fce969142b",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/athletic/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/athletic",
+        "path": "ontology/cacontology-athletic-exploitation.ttl",
+        "sha256": "305734ceada252ff9e2a002dbb97f8e5587f5035e46044b957887373a7ec616c",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/athletic/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/bridge/case",
+        "path": "ontology/cacontology-bridge-case.ttl",
+        "sha256": "0b5d3c209b6c063dd06f726c11987768e7175f73500006984495f11beb2438b3",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/bridge/case/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/bridge/gufo",
+        "path": "ontology/cacontology-bridge-gufo.ttl",
+        "sha256": "5f5821a9045e51997b8954b9453ffe1d5bd0528cea7d278fce27169943d7d2b0",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/bridge/gufo/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/bridge/uco",
+        "path": "ontology/cacontology-bridge-uco.ttl",
+        "sha256": "4240ea2e91f4c2e1416900ec497d8817f84d47ec3cc46428d710d24584a6d7c2",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/bridge/uco/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/case-management/shapes",
+        "path": "ontology/cacontology-case-management-shapes.ttl",
+        "sha256": "31cc6508704aea434c1f6aae83f2c11f3f89d83463af25d4745ae453d9739ec4",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/case-management/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/case-management",
+        "path": "ontology/cacontology-case-management.ttl",
+        "sha256": "97471bff0e71fc467512ea19775ef459814270813db9ca451d70945776c9e752",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/case-management/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/shapes",
+        "path": "ontology/cacontology-core-shapes.ttl",
+        "sha256": "9b87301bac68824f3c4976b0691da29cd03c790ef4442e31e8cea624839de2fb",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/core/shapes",
+        "path": "ontology/cacontology-core-spine-shapes.ttl",
+        "sha256": "6e41c80ae9ff64bc4f5622d35d9647bfd57eb98877072c7b1312ddcb9907feed",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/core/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/core",
+        "path": "ontology/cacontology-core-spine.ttl",
+        "sha256": "ae883639f567d3ee7adb7d789a7df01f6f28890f06096fad6053d5625ea0960f",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/core/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org",
+        "path": "ontology/cacontology-core.ttl",
+        "sha256": "63b9e7ea4e941ef2c227c1657813c132737292e7d2726390b0a4ee3914b20d50",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/custodial/shapes",
+        "path": "ontology/cacontology-custodial-shapes.ttl",
+        "sha256": "b76ccc4d5268ee59d8357d2062bda9d0a1b9aab76c184007110550349e76b710",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/custodial/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/custodial",
+        "path": "ontology/cacontology-custodial.ttl",
+        "sha256": "0b4dea9b6b142326ee369e81c2407c44fe954c8baaec94bf95275175832650ac",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/custodial/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/detection/shapes",
+        "path": "ontology/cacontology-detection-shapes.ttl",
+        "sha256": "a05a3736b56270829a3621d34aaf0a4bb891b9f403b67dfa1cffdeffd9706a53",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/detection/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/detection",
+        "path": "ontology/cacontology-detection.ttl",
+        "sha256": "f2c55e546722a1dce895e54e65f7489e04a3c820324d17162fc54bedc56ac6e8",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/detection/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/educational/shapes",
+        "path": "ontology/cacontology-educational-exploitation-shapes.ttl",
+        "sha256": "f60eeb23cb48336e66ac52d3872e6da7e050651e97285eaca790dc44d36809e8",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/educational/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/educational",
+        "path": "ontology/cacontology-educational-exploitation.ttl",
+        "sha256": "bd14e07f61adb9d0672a81a11402a17d09bad0c787e6c0c710cf3067a4d38964",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/educational/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/extremist-enterprises/shapes",
+        "path": "ontology/cacontology-extremist-enterprises-shapes.ttl",
+        "sha256": "8f3feed828c3d92358c700ca2ff9492be42c91dc7f1c21e6d80ef4bf00760003",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/extremist-enterprises/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/extremist-enterprises",
+        "path": "ontology/cacontology-extremist-enterprises.ttl",
+        "sha256": "98d01d4f2ab9438dcd7d5bc9b3558b3c4b089ba59ee058d3115419d45b9b9882",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/extremist-enterprises/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/forensics/extended-shapes",
+        "path": "ontology/cacontology-forensics-extended-shapes.ttl",
+        "sha256": "77b9288b47977e82cc77ebaa0d71f2e354ec1584c6a48b354f31211bf5fd3e2d",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/forensics/extended-shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/forensics/shapes",
+        "path": "ontology/cacontology-forensics-shapes.ttl",
+        "sha256": "b62a7bae98e6d9d33d2a5dd542680695ee596f5aa667f2c9a64d7b917e5e1fc1",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/forensics/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/forensics",
+        "path": "ontology/cacontology-forensics.ttl",
+        "sha256": "24b5a51087be6126cea8b695bd7aff117f834a6b190ca6b54604332d35f8e07c",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/forensics/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/grooming/shapes",
+        "path": "ontology/cacontology-grooming-shapes.ttl",
+        "sha256": "e9e0c17219dcc34dbcef0ec62a01b00febd70804a00b94f3ba7a81f35c8398a7",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/grooming/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/grooming",
+        "path": "ontology/cacontology-grooming.ttl",
+        "sha256": "6e48f827881dc2180799c9e3b09ebb5bc38b7c841a792de7d2cdc4a2f24ef8f6",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/grooming/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/hotlines/shapes",
+        "path": "ontology/cacontology-hotlines-shapes.ttl",
+        "sha256": "541785310c9ac5127a459a4340b92f12d86ca1f53410932b1671009f5b40433e",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/hotlines/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/hotlines",
+        "path": "ontology/cacontology-hotlines.ttl",
+        "sha256": "4e14dc3fd093150958daf3ac3da3182a4b9e103275539662be808b4df0c43b49",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/hotlines/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/institutional-exploitation/shapes",
+        "path": "ontology/cacontology-institutional-exploitation-shapes.ttl",
+        "sha256": "986ccc71398dc3aaf46c59e2edee102ca38b44c9fa32910977e6bb4458f7d9aa",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/institutional-exploitation/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/institutional-exploitation",
+        "path": "ontology/cacontology-institutional-exploitation.ttl",
+        "sha256": "ba9a8d947ebe4b494d2f1f19a8e9e77d8349a077bf51c91572fffc8d1674b0b5",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/institutional-exploitation/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/integration-patterns",
+        "path": "ontology/cacontology-integration-patterns.ttl",
+        "sha256": "892471ae40a75f9c4ecd9e54757fb349f348ce6dd8f4f00a18427bbbfba04974",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/integration-patterns/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/international/shapes",
+        "path": "ontology/cacontology-international-shapes.ttl",
+        "sha256": "1abf927631f41c0a7478b7c0f278601980655f2832ca3f0cb235fb1b3c219979",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/international/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/international",
+        "path": "ontology/cacontology-international.ttl",
+        "sha256": "41ec03dbbb9073ba6ebb3616eeacab3f29be063c8512bec9cf08bd63ddce34f6",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/international/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/investigation-coordination/shapes",
+        "path": "ontology/cacontology-investigation-coordination-shapes.ttl",
+        "sha256": "893708afebcb7540c901947381aa589b275345c7923a525a04f0497cf995bca7",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/investigation-coordination/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/investigation-coordination",
+        "path": "ontology/cacontology-investigation-coordination.ttl",
+        "sha256": "b7fd9cca9123d3ba602f70b7d5d96ea76828c8f51ebda2f4d3f12253ad11379c",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/investigation-coordination/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/law-enforcement-corruption/shapes",
+        "path": "ontology/cacontology-law-enforcement-corruption-shapes.ttl",
+        "sha256": "1e4963b5ed76e54fe6f0b016e1e85e02f07ae9e745a7a98ef27739fab70ae831",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/law-enforcement-corruption/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/law-enforcement-corruption",
+        "path": "ontology/cacontology-law-enforcement-corruption.ttl",
+        "sha256": "eaf148338def17ab82b3f9773cb8b0bfd1b55051fbcf8438a483cfa4d901a768",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/law-enforcement-corruption/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/legal-harmonization/shapes",
+        "path": "ontology/cacontology-legal-harmonization-shapes.ttl",
+        "sha256": "e16baf31cd4c6367708dd7472843e8c6aa31779fba0537c3b152f4baac6718fb",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/legal-harmonization/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/legal-harmonization",
+        "path": "ontology/cacontology-legal-harmonization.ttl",
+        "sha256": "8fb6df206874c0a08a3d713bcc57c9ce65ef3814fc6bab9bf4f1a78e50e7ed62",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/legal-harmonization/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/legal-outcomes/shapes",
+        "path": "ontology/cacontology-legal-outcomes-shapes.ttl",
+        "sha256": "70ec5d92c4435576e87dee01f568775071f7d27766019c52d4910135235177c8",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/legal-outcomes/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/legal-outcomes",
+        "path": "ontology/cacontology-legal-outcomes.ttl",
+        "sha256": "d4f3f71b1bf0a1b80c7fb41cbc9231a003cc3f2564ac19347eacd709c90f2fe4",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/legal-outcomes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/multi-jurisdiction/shapes",
+        "path": "ontology/cacontology-multi-jurisdiction-shapes.ttl",
+        "sha256": "e97363f894702aa2a5378242138db3c6a8cf5438a378a14533302d08d6fe0b78",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/multi-jurisdiction/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/multi-jurisdiction",
+        "path": "ontology/cacontology-multi-jurisdiction.ttl",
+        "sha256": "567609627f4c25f75d0c3077ef9f02d84a0169ea345ba65799ec52cef260b3c5",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/multi-jurisdiction/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/partnerships/shapes",
+        "path": "ontology/cacontology-partnerships-shapes.ttl",
+        "sha256": "2cf1ce46ac7b00e4521acabb62a066a3d11f5ac3cb19c8fe9be591d6f93e50a9",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/partnerships/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/partnerships",
+        "path": "ontology/cacontology-partnerships.ttl",
+        "sha256": "5a899d8d092326127e428835f9d0e345aa2515607d2e6abf670d677480de1dd4",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/partnerships/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/physical/shapes",
+        "path": "ontology/cacontology-physical-evidence-shapes.ttl",
+        "sha256": "e1d8803ab5f78e9d16185554b115ccc892546c510cb7e6aa5a68ca3139dfa246",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/physical/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/physical",
+        "path": "ontology/cacontology-physical-evidence.ttl",
+        "sha256": "7a3925de7d46eb6a921c90f700967c0ee62a7db5a96330e516cb40f56fe85368",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/physical/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/infrastructure/shapes",
+        "path": "ontology/cacontology-platform-infrastructure-shapes.ttl",
+        "sha256": "71cd3a7bc96542187323f7d50db650c9aaf9b964d4a7b64342bb9ff8f74e15f0",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/infrastructure/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/infrastructure",
+        "path": "ontology/cacontology-platform-infrastructure.ttl",
+        "sha256": "beb8409536f7e510fc6ee149169f7ffad2cdadd861d85f85574c643dd44c0d51",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/infrastructure/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/platforms/shapes",
+        "path": "ontology/cacontology-platforms-shapes.ttl",
+        "sha256": "4ee3061ff1cc09ce1ab54bcb3e488ae7453e8ba25acb4d42747de148f5cf4e86",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/platforms/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/platforms",
+        "path": "ontology/cacontology-platforms.ttl",
+        "sha256": "f38df3371ed685ad7761a714fa40c727701761c674d8cd158ad5b2defaeadfc4",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/platforms/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/prevention/shapes",
+        "path": "ontology/cacontology-prevention-shapes.ttl",
+        "sha256": "8e5d7d514aae3d42c900e2312ac8b5164303c5c5c6656ffb3d7cf71d50a77455",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/prevention/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/prevention",
+        "path": "ontology/cacontology-prevention.ttl",
+        "sha256": "57a90fd146497c5163bfe51803a4d4144dd8281c47f9044f90ae51a5f4c592f5",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/prevention/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/production/shapes",
+        "path": "ontology/cacontology-production-shapes.ttl",
+        "sha256": "a74afee819883b81da2633c4af17cd7b13f2a9b4010b1775d4e51ff60254003d",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/production/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/production",
+        "path": "ontology/cacontology-production.ttl",
+        "sha256": "0e179e4f89d7cf22c4f60fd71f50a9df103d71cfcb4f6d90b10f8925b9037eed",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/production/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/recantation/shapes",
+        "path": "ontology/cacontology-recantation-shapes.ttl",
+        "sha256": "25c7cf20936bca83809386b0a19401cda40148f1e7f61f2d7f5472c56aa02a14",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/recantation/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/recantation",
+        "path": "ontology/cacontology-recantation.ttl",
+        "sha256": "09119f2ae52ac6a6a53d10f6580ec66f20dcde35c69eae5566987ec5adbf4d86",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/recantation/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/recruitment-networks/shapes",
+        "path": "ontology/cacontology-recruitment-networks-shapes.ttl",
+        "sha256": "2453af20bb07b464c575a8b74c8a0f697314ba63ffd78efb20d044c2f19b2838",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/recruitment-networks/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/recruitment-networks",
+        "path": "ontology/cacontology-recruitment-networks.ttl",
+        "sha256": "2baa7f42a2e4879acad09425c2c638a137a72057f3f9000391b110c3365ec3e5",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/recruitment-networks/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/soe/shapes",
+        "path": "ontology/cacontology-sadistic-online-exploitation-shapes.ttl",
+        "sha256": "bcd26d86e0f4b901fb8c93de1fa7b6e8d32f1449f56f4369dcb637dc406418d2",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/soe/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/soe",
+        "path": "ontology/cacontology-sadistic-online-exploitation.ttl",
+        "sha256": "9a916c39a7b8d57fe396143668065fc2d3f7a0277776c9cb7847e2c98bcc14c3",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/soe/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/sex-offender-registry/shapes",
+        "path": "ontology/cacontology-sex-offender-registry-shapes.ttl",
+        "sha256": "7dbbfb00d5a93a9a29fb624719d572ae267bfc4dc58c3a0c5819e960af7618ec",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/sex-offender-registry/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/sex-offender-registry",
+        "path": "ontology/cacontology-sex-offender-registry.ttl",
+        "sha256": "fb9dd5ca99b30c5770ad4516df7fa401e19eb7e2220c638d596981edc45f0d63",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/sex-offender-registry/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/trafficking/shapes",
+        "path": "ontology/cacontology-sex-trafficking-shapes.ttl",
+        "sha256": "7130e0f5593db3baa86352bde81e57b838c04c0395df1af1f0006f93c0f3a65a",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/trafficking/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/trafficking",
+        "path": "ontology/cacontology-sex-trafficking.ttl",
+        "sha256": "7957cea450b02be2e85f17eba8f81f39246f541b32ba295be7116a562466f998",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/trafficking/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/sextortion/shapes",
+        "path": "ontology/cacontology-sextortion-shapes.ttl",
+        "sha256": "4f4ebdbcca375aa3f73395fe65a6cd6a1af72689cb72ab623179732764b2e06a",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/sextortion/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/sextortion",
+        "path": "ontology/cacontology-sextortion.ttl",
+        "sha256": "b7e3da586a1acac6967bbf3fb66997b245a335789f1f954892318394b00b0c5b",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/sextortion/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/specialized-units/shapes",
+        "path": "ontology/cacontology-specialized-units-shapes.ttl",
+        "sha256": "8c5c7adfd6ce30c871285dde0d80d440b626b0128b94cdc8e2f69fc32df9e31d",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/specialized-units/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/specialized-units",
+        "path": "ontology/cacontology-specialized-units.ttl",
+        "sha256": "d8274bab2d0882a7067d3b16890b24f2222dbbb0eba38e98e1aa6ea631a114ce",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/specialized-units/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/abduction/shapes",
+        "path": "ontology/cacontology-stranger-abduction-shapes.ttl",
+        "sha256": "4f8f036f5b4de9acb4e2938e07a1beab211fe61910b7f764f51a8a15a45506db",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/abduction/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/abduction",
+        "path": "ontology/cacontology-stranger-abduction.ttl",
+        "sha256": "2347d239be549fbdc328d00d881a718e2792b776e5a746e8c94b62dc2d30c044",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/abduction/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/street/shapes",
+        "path": "ontology/cacontology-street-recruitment-shapes.ttl",
+        "sha256": "652b0ea5b9873d4d59bbddf00f0e2fbe0c4d362d777258a9dad47005b699a871",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/street/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/street",
+        "path": "ontology/cacontology-street-recruitment.ttl",
+        "sha256": "15119dc51d5bb238ebc1981097948298f76a18e51b140702590d50968001b61a",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/street/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/synthesis/shapes",
+        "path": "ontology/cacontology-synthesis-shapes.ttl",
+        "sha256": "0e01453b30883ab2245c901204854cb906100913a49ed29857430b45edff50fa",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/synthesis/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/synthesis",
+        "path": "ontology/cacontology-synthesis.ttl",
+        "sha256": "bcb74be5195be048fef57544bf0388a04b626d797540782f693e122726fa2038",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/synthesis/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/tactical/shapes",
+        "path": "ontology/cacontology-tactical-shapes.ttl",
+        "sha256": "3e7c68d2076252f008b0ea891b1705008879f514e21e79aed971061e9ea749cc",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/tactical/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/tactical",
+        "path": "ontology/cacontology-tactical.ttl",
+        "sha256": "587bfe15bd2a607c7a0be7ed9d172b5b82e6418dac7510d08d3b82c05332b3aa",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/tactical/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/taskforce/shapes",
+        "path": "ontology/cacontology-taskforce-shapes.ttl",
+        "sha256": "8d07fd57538775ae12344b8954153c058e514dca5956c94353b1dae9be94c933",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/taskforce/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/taskforce",
+        "path": "ontology/cacontology-taskforce.ttl",
+        "sha256": "8fe51bd6ad501186b9238e9f64e169a2a9fa8f9f40b87d5eee92189557251d0f",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/taskforce/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/temporal/shapes",
+        "path": "ontology/cacontology-temporal-shapes.ttl",
+        "sha256": "f57368dc24f0c1ba457d7c7709048efc99150cf730255a86872418286c3500dc",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/temporal/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/temporal",
+        "path": "ontology/cacontology-temporal.ttl",
+        "sha256": "7caab0cac5efe4c7232fb4c1be950f715a45308cfcba0f1984a0acff1c1d98e0",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/temporal/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/training/shapes",
+        "path": "ontology/cacontology-training-shapes.ttl",
+        "sha256": "14b33924008ca8e7322f5b31159a3df395a9254661dd4993bfd3c98fb804b16c",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/training/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/training",
+        "path": "ontology/cacontology-training.ttl",
+        "sha256": "bada65f457693238be32a9cde1e654111f7d027c3a99aebb8c9bf87bb03f2e24",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/training/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/undercover/shapes",
+        "path": "ontology/cacontology-undercover-shapes.ttl",
+        "sha256": "6c648a667fbc13f99dee5488826378131879abbdf3297c66dcfc6ea4b39dd34c",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/undercover/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/undercover",
+        "path": "ontology/cacontology-undercover.ttl",
+        "sha256": "92cea056700797ecccce7736016b77b10068ee8fb7aff5b1fc26bd6d188da1de",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/undercover/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/us/ncmec/shapes",
+        "path": "ontology/cacontology-us-ncmec-shapes.ttl",
+        "sha256": "d701aff6f83ba7e5affc9304da3a6e0a4577da5f486242d6d3fb958425e6ae1f",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/us/ncmec/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/us/ncmec",
+        "path": "ontology/cacontology-us-ncmec.ttl",
+        "sha256": "44bb4c8774e0aa6bcbbc7d9e146e8000edab3bbfa05ca1c88918bea3d8524a0b",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/us/ncmec/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/usa-federal-law/shapes",
+        "path": "ontology/cacontology-usa-federal-law-shapes.ttl",
+        "sha256": "8d19970130f133948e87132c47d0379ac38016e7985f99186f2bc9ada947b6ca",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/usa-federal-law/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/usa-federal-law",
+        "path": "ontology/cacontology-usa-federal-law.ttl",
+        "sha256": "78f00a3aec77696ba18621a13dd89883954560d76b4ce881876de999959cf4bc",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/usa-federal-law/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/usa-legislative/shapes",
+        "path": "ontology/cacontology-usa-legislative-shapes.ttl",
+        "sha256": "afbe6037cd42ebc36248d5050980c3f66bd3c8dc95f3368303c3d34593b973c5",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/usa-legislative/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/usa-legislative",
+        "path": "ontology/cacontology-usa-legislative.ttl",
+        "sha256": "c51f81a2d4bb5a4ef13b148a1fe79d2a9acceaa75f5a6493466ea13f36311edd",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/usa-legislative/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/victim-impact/shapes",
+        "path": "ontology/cacontology-victim-impact-shapes.ttl",
+        "sha256": "44c594aee121addc31b0a2e061d43be112f0f01e9f31e0e854fd9adf09c42332",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/victim-impact/shapes/3.1.0"
+      },
+      {
+        "iri": "https://cacontology.projectvic.org/victim-impact",
+        "path": "ontology/cacontology-victim-impact.ttl",
+        "sha256": "3c1d05edb6c48311c3be6eec532ce4c3c380a41a4613c292d50282b3c1991715",
+        "version": "3.1.0",
+        "version_iri": "https://cacontology.projectvic.org/victim-impact/3.1.0"
+      }
+    ],
+    "version": "3.1.0"
+  },
+  "previous_version_commit": "93de063951b758dd68a27611638c177fcf910eab",
+  "python": "3.14.11",
+  "sha256": {
+    "cacontology.ttl": "36d1e5e683d86a0d73362e48e6f63fdb037738e17198c10e638ced83bf26eb12",
+    "cacontology.ttl.gz": "b8a9ea4d5cb54cbda9584733bfa8c3b6e54ac7ae0639a576bfc8d33be5636fb9",
+    "entities.jsonl": "f05db9f170745b38d8c8c68e6ddaa2cf3a72633c5b091a46662c2daf43c88632",
+    "sitemap.xml": "c541c179f1d8431aa37d08453363bc204f9ed110c3b3d165d0bf77a972c5c8f2"
+  },
+  "tree_sha256": "8e9f859b4a99897abbfa375e9291abd9b956a1d0f20070c3ff568a15cc8e6689",
+  "validation": {
+    "api_terms": 6362,
+    "api_topics": 104,
+    "bad_entities": 0,
+    "bad_mappings": 0,
+    "bad_output": 0,
+    "broken_links": 0,
+    "entities": 6362,
+    "former_references": 3,
+    "html_pages": 7013,
+    "missing_documents": 0,
+    "modules": 103,
+    "prior_urls_verified": 6451,
+    "retirement_notices": 269,
+    "triples": 52442
+  }
+}
