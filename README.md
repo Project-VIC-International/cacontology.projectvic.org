@@ -1,180 +1,50 @@
-# CAC Ontology Documentation Site
+# CAC Ontology documentation
 
-This repository contains the automation for generating and deploying the CAC Ontology documentation site at [cacontology.projectvic.org](https://cacontology.projectvic.org).
+This is the source for [cacontology.projectvic.org](https://cacontology.projectvic.org). The reference is built from [CAC Ontology v3.2.0](https://github.com/Project-VIC-International/CAC-Ontology/releases/tag/v3.2.0). Each build uses 103 pinned Turtle modules. No case examples are needed.
 
-## Overview
+## Browse the reference
 
-The documentation is automatically generated using [Ontospy](https://github.com/lambdamusic/Ontospy) from the ontology files in the main [CAC-Ontology repository](https://github.com/Project-VIC-International/CAC-Ontology). The documentation mirrors the structure and style of the [CASE Ontology documentation site](https://ontology.caseontology.org/documentation/index.html).
+Search the [entity catalog](https://cacontology.projectvic.org/entities-az.html) for a label or IRI. A namespace page such as [Hotlines](https://cacontology.projectvic.org/hotlines/) also accepts fragments such as `#nextStep`. The linked document includes the term's definition, assertions, and references. Without JavaScript, follow the term links in the namespace index.
 
-### CAC Ontology Architecture (v3.0.0+)
+The site publishes `entities.jsonl`, `cacontology.ttl`, `cacontology.ttl.gz`, `sitemap.xml`, `robots.txt`, `llms.txt` and `build-manifest.json`. Version IRIs for 3.2.0 and 3.1.0 resolve to a directory with a landing page and `index.ttl` containing the original module bytes. The merged download contains only 3.2.0. Historical shape notices preserve old links without including those terms in the current catalog.
 
-The ontology family uses a three-layer architecture:
+## Reproduce a release
 
-1. **Semantic Spine** (`cac-core:` namespace) -- A stable, top-level class hierarchy organized by ontological kind (Entity, EnduringEntity, Event, Situation, Role, Phase). All domain modules anchor to the spine.
-2. **Bridge Modules** -- Alignment layers mediating between the spine and external foundational ontologies (gUFO, CASE, UCO).
-3. **Domain Modules** (35+) -- Specialized modules organized into six areas: Core Framework, International Coordination, Criminal Activities, Specialized Investigation, Technical Support, and Victim Services & Task Force Management.
+Use a clean checkout, Git and a fresh environment with **stable Python 3.13 or 3.14**. Run the following commands from this repository's root. CI uses the latest patch of both interpreters. The dependency audit needs PyPI connectivity and fails closed if support status, versions, advisories or wheel hashes cannot be checked.
 
-Each domain module has a corresponding SHACL shapes module for validation.
-
-## Features
-
-- **Automated Generation**: Documentation regenerates automatically on every push to the main ontology repository
-- **Comprehensive Coverage**: Documents all 35+ ontology modules, classes, properties, and SHACL shapes including the semantic spine and bridge modules
-- **CASE Ontology Style**: Matches the visual style and navigation structure of the CASE Ontology documentation
-- **GitHub Pages Hosting**: Automatically deployed to GitHub Pages with custom domain support
-- **IRI Resolution**: Namespace index pages ensure all ontology IRIs resolve to documentation
-- **Link Validation**: Automated validation ensures all internal links and IRIs resolve correctly
-- **Dependabot Integration**: Automated dependency updates keep the build system secure and current
-
-## Documentation Structure
-
-The generated documentation includes:
-
-- **Entities A-Z**: Alphabetical listing of all ontology entities
-- **Classes**: Complete list of all ontology classes with detailed documentation
-- **Properties**: All object and datatype properties
-- **SKOS Concepts**: Vocabulary concepts defined in the ontology
-- **Shapes**: All SHACL validation shapes
-- **Statistics**: Ontology metrics and statistics
-- **Namespace Index Pages**: Per-module landing pages for IRI resolution
-
-## How It Works
-
-1. **GitHub Actions Workflow**: The `.github/workflows/deploy_docs.yml` workflow triggers on:
-   - Push to main branch (for script/config changes)
-   - Scheduled checks (daily at 2 AM UTC to detect ontology changes)
-   - Manual workflow dispatch
-
-2. **Documentation Generation**: The `scripts/generate_docs.py` script:
-   - Fetches the latest ontology files from the main CAC-Ontology repository
-   - Merges all ontology modules into a unified ontology
-   - Generates comprehensive documentation using Ontospy
-   - Creates namespace index pages for IRI resolution
-   - Validates that all IRIs resolve to documentation pages
-   - Outputs optimized HTML files to the `docs/` directory
-
-3. **Deployment**: Generated documentation is automatically deployed to the `gh-pages` branch and served via GitHub Pages.
-
-4. **Dependency Management**: Dependabot automatically creates pull requests for:
-   - Python dependency updates (weekly)
-   - GitHub Actions workflow updates (weekly)
-
-## IRI Resolution
-
-The documentation supports IRI resolution for all ontology entities. When someone accesses an IRI like:
-
-```
-https://cacontology.projectvic.org/abduction#StrangerAbduction
+```sh
+python scripts/audit_dependencies.py
+python -m pip install --only-binary=:all: --require-hashes -r bootstrap.txt
+python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
+python -m pip check
+python -m unittest discover -s tests -v
 ```
 
-The system:
-1. Loads the namespace index page at `/abduction/index.html`
-2. JavaScript redirects to the appropriate entity documentation
-3. Users see the full documentation for `StrangerAbduction`
+The tests use temporary local fixtures. For a full build, check out just the ontology trees. No GitHub credentials are needed for these public reads.
 
-This ensures that software using the CAC Ontology can link directly to entity documentation.
-
-## Local Development
-
-### Prerequisites
-
-- Python 3.12 (matches the documentation workflow)
-- Git
-
-### Setup
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/Project-VIC-International/cacontology.projectvic.org.git
-   cd cacontology.projectvic.org
-   ```
-
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Generate documentation locally:
-   ```bash
-   python scripts/generate_docs.py
-   ```
-
-4. View the generated documentation:
-   ```bash
-   # Open docs/index.html in a web browser
-   # Or use a local server:
-   python -m http.server 8000 -d docs
-   ```
-
-## Repository Structure
-
-```
-.
-├── .github/
-│   ├── dependabot.yml          # Dependabot configuration
-│   └── workflows/
-│       └── deploy_docs.yml     # GitHub Actions workflow
-├── scripts/
-│   └── generate_docs.py        # Documentation generation script
-├── docs/                       # Generated documentation (gitignored)
-├── CNAME                       # Custom domain configuration
-├── .gitignore                  # Git ignore rules
-├── requirements.txt            # Python dependencies
-└── README.md                   # This file
+```sh
+git clone --filter=blob:none --no-checkout --depth 1 --branch v3.2.0 https://github.com/Project-VIC-International/CAC-Ontology.git ontology-repo
+git -C ontology-repo sparse-checkout set --no-cone /ontology/
+git -C ontology-repo checkout --detach 9040e533a270878464416b319623297dccfc846d
+git clone --filter=blob:none --no-checkout --depth 1 --branch v3.1.0 https://github.com/Project-VIC-International/CAC-Ontology.git previous-release
+git -C previous-release sparse-checkout set --no-cone /ontology/
+git -C previous-release checkout --detach 93de063951b758dd68a27611638c177fcf910eab
+python scripts/generate_docs.py --source ontology-repo --previous previous-release
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-## Custom Domain
+Open [the local site](http://127.0.0.1:8000/). Use `--output` with a new folder for a separate build. A local run without `--previous` omits historical documents and notices. Keep both inputs for publication.
 
-The documentation is configured to be served at `cacontology.projectvic.org`. The `CNAME` file ensures GitHub Pages serves the content on this custom domain.
+## Review and publication
 
-To configure the custom domain:
-1. Add the `CNAME` file to the repository (already included)
-2. Configure DNS settings at projectvic.org to point to GitHub Pages
-3. Enable custom domain in GitHub Pages settings
+1. For the next release, verify the tag and commit. Generate a candidate inventory with `python scripts/inputs.py ontology-repo 3.2.0`, substituting the new version. Compare every change before updating [ontology.lock.json](ontology.lock.json) and the exact source commits in the [build action](.github/actions/build/action.yml). Review namespace filenames, removed declarations and prior version IRIs.
+2. Review updates to the two lock files against PyPI and package support policies. The audit requires the latest active stable distribution, a matching unwithdrawn wheel and no open PyPI advisories. Investigate any failure before updating hashes. Review the upstream release and full commit ID for each GitHub Action.
+3. [CI](.github/workflows/deploy_docs.yml) runs on PRs, pushes to this repository's main branch, manual dispatch and weekly verification. Ontology repository pushes do not trigger deployment. A new release requires updating the lock in a PR.
+4. Both interpreters build the complete site. The checks reject invalid inputs, broken links, wrong or missing term documents, incomplete namespace maps and catalog drift. The two builds must agree on the full output digest except for the interpreter-specific manifest. See the manifest for generator and ontology commits, input SHA-256 values, versions and validation counts.
+5. Only a main push or manual run on current main can publish. The publication job rebuilds the validated source and checks its digest before replacing the single generated `gh-pages` snapshot. The workflow checks the custom domain and the live manifest. To roll back, revert the source change through review and rebuild from main.
 
-## Dependencies
+## Storage
 
-| Package | Purpose | Version Constraint |
-|---------|---------|-------------------|
-| **ontospy** | Ontology documentation generator | >=2.7 |
-| **ontodocs** | Documentation templates | >=1.2.2 |
-| **Django** | Template engine (for ontodocs) | >=6.1.3, <7.0 |
-| **rdflib** | RDF processing library | >=7.6.0 |
-| **robotframework** | Ontology processing | >=7.5.1 |
-| **requests** | HTTP utilities | >=2.34.2 |
+Validation keeps its output on the temporary runner. There is no full-site debug upload, package cache, release attachment or daily rebuild. GitHub Pages uses the current `gh-pages` tree and its own short-lived deployment artifact. Keep that infrastructure intact. Legacy Actions archives named `docs` from completed deployments are redundant and can expire or be removed separately after review.
 
-> **Note**: Django is constrained to >=6.1.3,<7.0. The 6.1 floor requires Python 3.12, which is the documentation workflow runtime. The upper bound stays below 7.0 for compatibility with ontodocs template tags.
-
-See `requirements.txt` for the complete dependency list.
-
-## Dependency Management
-
-This repository uses [Dependabot](https://docs.github.com/en/code-security/dependabot) for automated dependency management:
-
-- **Python Dependencies**: Checked weekly for updates
-- **GitHub Actions**: Checked weekly for updates
-- **Security Alerts**: Automatic alerts for vulnerable dependencies
-
-Dependabot creates pull requests for available updates, which are reviewed and merged by maintainers.
-
-## Contributing
-
-To update the documentation generation process:
-
-1. Make changes to the scripts or configuration
-2. Test locally using `python scripts/generate_docs.py`
-3. Verify the generated documentation in `docs/`
-4. Commit and push to the main branch
-5. GitHub Actions will automatically regenerate and deploy the documentation
-
-### Reporting Issues
-
-If you find broken links or IRIs that don't resolve:
-1. Check the GitHub Actions workflow logs for validation errors
-2. Open an issue with the specific IRI or link that's broken
-3. Include the expected behavior and actual result
-
-## License
-
-This documentation automation is part of the CAC Ontology project. See the main [CAC-Ontology repository](https://github.com/Project-VIC-International/CAC-Ontology) for license information.
-
+The source vocabulary and license are maintained in [CAC-Ontology](https://github.com/Project-VIC-International/CAC-Ontology).

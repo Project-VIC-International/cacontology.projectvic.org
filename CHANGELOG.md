@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## CAC Ontology 3.2.0 documentation
+
+- Pin 103 ontology and shape modules and keep 3.1.0 version document routes. Publish a source and validation manifest with each build.
+- Resolve nested namespaces and all named CAC terms, including the two transitive Hotline properties. Keep historical bookmarks for 210 retired shape identifiers.
+- Generate static reference pages directly with RDFLib and local CSS and JavaScript. Remove the Ontospy, Ontodocs, Django, Requests and Robot Framework dependency chains.
+- Require both Python 3.13 and 3.14, audited wheel locks and matching outputs. Stop on source, document, IRI and link errors before replacing a good deployment.
+- Remove daily deployment and full-site debug uploads. Verify weekly and publish only from validated main builds.
+
+## Before the 3.2.0 migration
 
 ### Dependencies
 - Raise the certifi and idna minimums to 2026.10.18 and 3.15 (transitive dependencies of Requests and other packages).
