@@ -3,9 +3,11 @@
 ## CAC Ontology 3.2.0 documentation
 
 - Pin 103 ontology and shape modules and keep 3.1.0 version document routes. Publish a source and validation manifest with each build.
-- Resolve nested namespaces and all named CAC terms, including the two transitive Hotline properties. Keep historical bookmarks for 210 retired shape identifiers.
+- Resolve nested namespaces and all named CAC terms, including the two transitive Hotline properties. Verify 6,451 prior sitemap URLs and preserve all 269 former shape links.
+- Provide a public OpenAPI description, topic and term JSON, source hashes, machine-readable relationships and local SPARQL examples.
+- Explain definitions and checking rules in a reader-first interface with keyboard navigation, accessible search, source links and version landing pages.
 - Generate static reference pages directly with RDFLib and local CSS and JavaScript. Remove the Ontospy, Ontodocs, Django, Requests and Robot Framework dependency chains.
-- Require both Python 3.13 and 3.14, audited wheel locks and matching outputs. Stop on source, document, IRI and link errors before replacing a good deployment.
+- Require both Python 3.13 and 3.14, audited wheel locks and matching outputs. Stop on source, document, IRI and link errors before replacing a good deployment. Rehearse publication from the generated Git snapshot and verify the live version, agent lookups and historical files.
 - Remove daily deployment and full-site debug uploads. Verify weekly and publish only from validated main builds.
 
 ## Before the 3.2.0 migration
