@@ -1,0 +1,28 @@
+name: Check the historical Pages deployment and inventory
+on:
+  push:
+    branches: [release/docs-3.2.0]
+permissions:
+  contents: read
+  actions: read
+  pages: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Identify prior deployments and runtime patches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type, source, status, cname}'
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" | jq -c '[.[].artifacts[]|select(.expired==false)|{id,name,size_in_bytes,created_at,run:.workflow_run.id,ref:.workflow_run.head_branch}]'
+          gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '{status,commit,error}' || echo "No legacy build metadata"
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/gh-pages" --jq .object.sha
+          gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .protected
+          gh api "repos/$GITHUB_REPOSITORY/private-vulnerability-reporting" || echo "No visible private reporting configuration"
+          tag=$(gh api repos/actions/setup-node/releases/latest --jq .tag_name)
+          echo "setup-node $tag $(gh api "repos/actions/setup-node/commits/$tag" --jq .sha)"
+          curl --connect-timeout 10 --max-time 25 -fsS https://nodejs.org/dist/index.json | jq -c '[.[] |select(.lts!=false)][0] | {version,lts}'
+          for file in CNAME index.html sitemap.xml 3.1.0/index.ttl .nojekyll; do
+            curl --connect-timeout 10 --max-time 25 -sS -o /dev/null -w "%{http_code} $file %{size_download}\n" "https://cacontology.projectvic.org/$file?rev=$GITHUB_SHA"
+          done
